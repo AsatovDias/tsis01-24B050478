@@ -1,0 +1,15 @@
+%% Sitemap — one main page with anchored sections, plus a 404 page.
+flowchart TD
+    root["/ (index.html)<br/>kk · ru · en via ?lang="]
+    root --> intro["#top — Intro<br/>data-section=intro"]
+    root --> edu["#education — Education<br/>data-section=education"]
+    root --> subj["#subjects — Subjects<br/>data-section=subjects"]
+    root --> act["#activities — Achievements & activities<br/>data-section=activities"]
+    root --> proj["#projects — Projects<br/>data-section=projects"]
+    root --> plans["#plans — Future plans<br/>data-section=plans"]
+    root --> contact["#contact — Contact + form<br/>data-section=contact"]
+    root --> privacy["#privacy — Privacy<br/>data-section=privacy"]
+    proj -.->|new tab, HTTPS| gh["github.com/AsatovDias/*"]
+    contact -.->|mailto:| mail["Visitor's email app"]
+    contact -.->|new tab, HTTPS| li["LinkedIn profile"]
+    nf["/404.html — Page not found<br/>(any unknown URL)"] -->|Back to home| root

@@ -1,0 +1,67 @@
+%% Component / class diagram of the static site.
+classDiagram
+    direction LR
+    class index_html {
+        <<page>>
+        +header: brand, nav, lang-switch, menu button
+        +main: 8 sections [data-section]
+        +footer
+        +data-i18n / data-i18n-attr markers
+    }
+    class not_found_html {
+        <<page>>
+        +lang-switch
+        +link back home
+    }
+    class style_css {
+        <<stylesheet>>
+        +CSS variables (light / dark)
+        +mobile-first layout, 860px breakpoint
+        +reduced-motion support
+    }
+    class SITE_CONTENT {
+        <<content.js>>
+        +en: Map~key, text~
+        +ru: Map~key, text~
+        +kk: Map~key, text~
+    }
+    class I18N {
+        <<i18n.js>>
+        -SUPPORTED = [kk, ru, en]
+        -current: string
+        +t(key, lang) string
+        +apply(lang) void
+        +current() string
+        -detect() string
+        -store(lang) void
+    }
+    class Main {
+        <<main.js>>
+        +initMenu()
+        +initReveal()
+        +initForm()
+        -validate(form) errors
+        -showErrors(form, errors)
+    }
+    class htaccess {
+        <<Apache config>>
+        +HTTPS redirect
+        +ErrorDocument 404
+        +security headers
+    }
+    class check_site_mjs {
+        <<tests/check-site.mjs>>
+        +static checks S-*
+        +browser checks B-*, M-*, E-*
+    }
+    index_html --> style_css : link
+    index_html --> SITE_CONTENT : script defer
+    index_html --> I18N : script defer
+    index_html --> Main : script defer
+    not_found_html --> I18N
+    not_found_html --> style_css
+    I18N --> SITE_CONTENT : reads text
+    Main --> I18N : t() for messages, listens to langchange
+    htaccess ..> index_html : serves over HTTPS
+    htaccess ..> not_found_html : on 404
+    check_site_mjs ..> index_html : verifies in Chromium
