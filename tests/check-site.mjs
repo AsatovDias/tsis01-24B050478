@@ -44,6 +44,12 @@ const htmlText = Object.fromEntries(htmlFiles.map((f) => [f, fs.readFileSync(pat
 }
 
 {
+  // Regression test for D-02: the privacy text must mention the hosting cookie in every language
+  const ok = LANGS.every((l) => /InfinityFree/.test(content[l]["privacy.p1"]) && /cookie/i.test(content[l]["privacy.p1"]));
+  record("S-04", "Privacy statement mentions the hosting provider's technical cookie in kk/ru/en (D-02)", ok);
+}
+
+{
   const insecure = [];
   const walk = (dir) => {
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -134,6 +140,11 @@ async function newPage(width, height, opts = {}) {
   await page.goto(`${BASE}/?lang=kk`, { waitUntil: "networkidle" });
   const fromUrl = await page.evaluate(() => document.documentElement.lang);
   record("B-06", "?lang=kk opens the site in Kazakh", fromUrl === "kk", `html lang=${fromUrl}`);
+
+  // Regression test for D-03: hosting marker ?i=1 must not stay in the URL
+  await page.goto(`${BASE}/?i=1`, { waitUntil: "networkidle" });
+  const cleanUrl = await page.evaluate(() => window.location.search);
+  record("B-16", "Hosting parameter ?i=1 is removed from the URL (D-03)", !/[?&]i=/.test(cleanUrl), `search=${cleanUrl}`);
 
   // Navigation anchors
   await page.click('[data-testid="lang-en"]');

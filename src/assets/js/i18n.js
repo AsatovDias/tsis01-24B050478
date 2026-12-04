@@ -87,6 +87,8 @@
     // Keep the URL shareable without reloading the page.
     try {
       var url = new URL(window.location.href);
+      // D-03: drop InfinityFree's anti-bot marker (?i=1) so shared links stay clean.
+      url.searchParams.delete("i");
       url.searchParams.set("lang", lang);
       window.history.replaceState(null, "", url.pathname + url.search + url.hash);
     } catch (e) {

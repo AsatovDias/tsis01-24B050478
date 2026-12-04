@@ -85,7 +85,7 @@ In scope:
 | NFR-01 | Responsiveness | No horizontal scrolling at 375 px; layout works from 320 px to 1920 px |
 | NFR-02 | Usability | Every section reachable from the navigation in one click; language switcher always visible |
 | NFR-03 | Accessibility | Semantic landmarks, alt text, skip link, visible focus, labels, contrast ≥ 4.5:1 (WCAG AA) |
-| NFR-04 | Privacy | No cookies, analytics or trackers; no phone, address, grades or documents |
+| NFR-04 | Privacy | The site's code sets no cookies and uses no analytics or trackers (the host's own anti-bot cookie is disclosed); no phone, address, grades or documents |
 | NFR-05 | Security | HTTPS only, no `http://` assets, no secrets in the repository, security headers, input validation |
 | NFR-06 | Performance | Page weight under 300 KB, no external requests, no render-blocking scripts |
 | NFR-07 | Maintainability | Content separated from markup and styles; no build step or dependencies; documented conventions |
@@ -101,7 +101,7 @@ In scope:
 | **US-04** As a visitor I want to contact Dias without giving my data to the site | **AC-07** Given an empty or invalid form, When I submit, Then translated error messages are shown and nothing is sent · **AC-08** Given valid input, When I submit, Then a confirmation is shown and my email app opens with a prepared message |
 | **US-05** As a phone user I want to read the site comfortably | **AC-09** Given a 375 px screen, When the page loads in any language, Then there is no horizontal scrolling and the menu button opens the navigation |
 | **US-06** As a keyboard or screen-reader user I want to use every feature | **AC-10** Given keyboard only, When I press Tab, Then the skip link is focused first, focus is visible, and every image has alt text |
-| **US-07** As a visitor I want to know what happens with my data | **AC-11** Given the privacy section, When I read it in any language, Then it says that no cookies or analytics are used and form data is not stored |
+| **US-07** As a visitor I want to know what happens with my data | **AC-11** Given the privacy section, When I read it in any language, Then it states accurately which cookies exist (none from my code, one technical cookie from the host), that no analytics are used and that form data is not stored |
 | **US-08** As a visitor who followed a broken link I want a way back | **AC-12** Given a URL that does not exist, When it opens, Then a 404 page in my language offers a link to the home page |
 
 ## Backlog and iterations

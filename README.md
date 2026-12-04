@@ -20,7 +20,7 @@ A trilingual (Kazakh / Russian / English) personal website, built through a docu
 
 ## Scope
 
-One main page with eight sections (intro, education, subjects, activities, projects, plans, contact, privacy) and a 404 page, all in kk / ru / en, responsive from 320 px, hosted on InfinityFree over HTTPS. No login, no database, no cookies, no third-party scripts.
+One main page with eight sections (intro, education, subjects, activities, projects, plans, contact, privacy) and a 404 page, all in kk / ru / en, responsive from 320 px, hosted on InfinityFree over HTTPS. No login, no database, no cookies from the site's own code, no third-party scripts.
 Full requirements: [`docs/01_requirements.md`](docs/01_requirements.md) · design: [`docs/03_design.md`](docs/03_design.md).
 
 ## How to run

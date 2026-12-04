@@ -13,7 +13,7 @@ FR-11,FR,,404 page in three languages with a link back to the home page,low,1
 NFR-01,NFR,,Responsiveness: no horizontal scrolling at 375 px; layout works from 320 px to 1920 px,high,1
 NFR-02,NFR,,Usability: every section is reachable from the navigation in one click and the language switcher is always visible,high,1
 NFR-03,NFR,,"Accessibility: semantic landmarks, alt text, skip link, visible focus, form labels, text contrast at least 4.5:1",high,1
-NFR-04,NFR,,"Privacy: no cookies, analytics or trackers; no phone, address, grades or documents published",high,1
+NFR-04,NFR,,"Privacy: the site's code sets no cookies, analytics or trackers (the host's anti-bot cookie is disclosed); no phone, address, grades or documents published",high,1
 NFR-05,NFR,,"Security: HTTPS only, no http:// assets, no secrets in the repository, security headers, validated input",high,2
 NFR-06,NFR,,"Performance: page weight under 300 KB, no external requests, scripts deferred",medium,1
 NFR-07,NFR,,Maintainability: content separated from markup and styles; no build step or dependencies; conventions documented,medium,1
@@ -35,6 +35,6 @@ AC-09,AC,US-05,"Given a 375 px screen, When the page loads in any language, Then
 US-06,US,NFR-03,As a keyboard or screen-reader user I want to use every feature,high,1
 AC-10,AC,US-06,"Given keyboard only, When I press Tab, Then the skip link is focused first, focus is visible and every image has alt text",high,1
 US-07,US,FR-09,As a visitor I want to know what happens with my data,medium,1
-AC-11,AC,US-07,"Given the privacy section, When I read it in any language, Then it says that no cookies or analytics are used and form data is not stored",medium,1
+AC-11,AC,US-07,"Given the privacy section, When I read it in any language, Then it states accurately which cookies exist (none from my code; one technical cookie from the host); no analytics; form data not stored",medium,1
 US-08,US,FR-11,As a visitor who followed a broken link I want a way back,low,2
 AC-12,AC,US-08,"Given a URL that does not exist, When it opens, Then a 404 page in my language offers a link to the home page",low,2

@@ -9,14 +9,14 @@ Traceability: every acceptance criterion AC-01 … AC-12 is mapped to at least o
 | FR-01 | US-01 | AC-01 Kazakh | T-01, T-15/T-16, T-18 | PASS (after D-01 fix) |
 | FR-01 | US-01 | AC-02 Russian | T-02 | PASS |
 | FR-01 | US-01 | AC-03 English | T-03 | PASS |
-| FR-10 | US-01 | AC-04 Remembered language | T-04, T-19, T-27 | PASS; URL defect D-03 open |
+| FR-10 | US-01 | AC-04 Remembered language | T-04, T-19, T-27, T-28 | PASS; URL defect D-03 fixed; deployed retest T-30 |
 | FR-03, NFR-02 | US-02 | AC-05 Education via navigation | T-05, T-20 | PASS |
 | FR-06 | US-03 | AC-06 Project links | T-06, T-21 | PASS |
 | FR-08, NFR-05 | US-04 | AC-07 Form validation | T-07, T-22 | PASS |
 | FR-08 | US-04 | AC-08 Valid form | T-08 | PASS |
 | NFR-01 | US-05 | AC-09 375 px, menu | T-09 | PASS |
 | NFR-03 | US-06 | AC-10 Keyboard, alt, contrast | T-10 | PASS |
-| FR-09, NFR-04 | US-07 | AC-11 Privacy statement | T-11, T-26 | PASS locally; **FAIL on hosted site (D-02)** |
+| FR-09, NFR-04 | US-07 | AC-11 Privacy statement | T-11, T-26, T-29 | D-02 found on hosted site, fixed; deployed retest T-30 |
 | FR-11 | US-08 | AC-12 404 page | T-12, T-23 | PASS |
 | NFR-05 | — | Security scan, HTTPS redirect, headers | T-13, T-24, T-25 | PASS |
 | — | — | Graceful failure (storage blocked) | T-14 | PASS |
@@ -32,7 +32,9 @@ Script: [`tests/check-site.mjs`](../tests/check-site.mjs) (Playwright, real Chro
 | --- | --- | --- | --- |
 | 1 — first output, 4 Dec 2026 | `localhost`, commit `9ae82f0` | 31/31 passed | [`evidence/automated-checks-first-output.txt`](evidence/automated-checks-first-output.txt) |
 | 2 — new regression test B-P-* on first output | `localhost`, first output | 31/34, **3 FAIL** (D-01) | [`evidence/regression-D01-before-fix.txt`](evidence/regression-D01-before-fix.txt) |
-| 3 — after fix, 4 Dec 2026 | `localhost`, commit `671bb25` | 34/34 passed | [`evidence/automated-checks-local.txt`](evidence/automated-checks-local.txt) |
+| 3 — after D-01 fix, 4 Dec 2026 | `localhost`, commit `671bb25` | 34/34 passed | (superseded by run 5) |
+| 4 — new test B-16 on the code before the D-03 fix | `localhost` | 35/36, **1 FAIL** (D-03) | [`evidence/regression-D03-before-fix.txt`](evidence/regression-D03-before-fix.txt) |
+| 5 — after D-02/D-03 fixes, 4 Dec 2026 | `localhost` | 36/36 passed | [`evidence/automated-checks-local.txt`](evidence/automated-checks-local.txt) |
 
 Groups of checks: `S-*` static source checks (translation parity, no `http://`, no secrets) · `B-*` desktop browser checks · `B-L-*` language switching · `B-P-*` portrait shape · `M-*` mobile 375 px · `D-01` desktop navigation · `E-*` error handling (404, blocked storage) · `A-01` colour contrast · `C-01` no console errors.
 
@@ -80,8 +82,8 @@ Results (tester, device, what happened, defects) will be recorded here.
 | ID | Found by | Description | Fix | Verified by |
 | --- | --- | --- | --- | --- |
 | D-01 | Visual review of the automated screenshots of the first output | On desktop the portrait was squashed into an oval. The `<picture>` element (the real flex item) shrank next to the long role line: 43 px (kk), 50 px (ru), 64 px (en) wide instead of 160 px. The script did not catch it because it had no shape check. | `flex: 0 0 160px` on `.intro picture` (commit `671bb25`) | New regression test B-P-* fails on the old code and passes on the fix (T-15 → T-16) |
-| D-02 | Deployed-site check T-26 | The privacy section says the site uses **no cookies**, but on the hosted site a `__test` cookie exists. It is set by InfinityFree's anti-bot check, not by our code, yet the statement is inaccurate for visitors (a false claim). | open — to be fixed in iteration 2 | — |
-| D-03 | Deployed-site check T-27 | After InfinityFree's check the first URL is `/?i=1`; `i18n.js` keeps all existing parameters, so the shareable URL becomes `/?i=1&lang=ru`. | open — to be fixed in iteration 2 | — |
+| D-02 | Deployed-site check T-26 | The privacy section says the site uses **no cookies**, but on the hosted site a `__test` cookie exists. It is set by InfinityFree's anti-bot check, not by our code, yet the statement is inaccurate for visitors (a false claim). | `privacy.p1` rewritten in kk/ru/en: "My code sets no cookies … InfinityFree adds one technical cookie for its anti-bot check"; NFR-04 reworded the same way | Static regression check S-04 (T-29); deployed retest T-30 |
+| D-03 | Deployed-site check T-27 | After InfinityFree's check the first URL is `/?i=1`; `i18n.js` keeps all existing parameters, so the shareable URL becomes `/?i=1&lang=ru`. | `i18n.js` deletes the `i` parameter before writing `?lang=` | Regression test B-16 fails on the old code (`?i=1&lang=kk`, [`evidence/regression-D03-before-fix.txt`](evidence/regression-D03-before-fix.txt)) and passes on the fix (T-28); deployed retest T-30 |
 
 ## HTTPS, input validation, secrets, authentication, failure handling, backup
 
@@ -93,5 +95,5 @@ Results (tester, device, what happened, defects) will be recorded here.
 | Secrets | None exist: no API keys, no backend, no login. Hosting/GitHub passwords are never stored in files; `.gitignore` excludes `.env`; secret scan in tests | T-13 (S-03) |
 | Authentication | Not implemented (no private content). `has_auth: false` | `submission.json` |
 | Graceful failure | English HTML works without JavaScript; missing translation falls back to English; blocked `localStorage` handled; custom 404 page; `Options -Indexes` | T-12, T-14 |
-| Privacy | No cookies, analytics or external requests; photo EXIF removed | `02_content_privacy.md` |
+| Privacy | No cookies from our code (host's `__test` cookie disclosed after D-02), no analytics or external requests; photo EXIF removed | `02_content_privacy.md` |
 | Backup | Public GitHub repository with full history; release tagged `v1.0`; local clone on my laptop | `06_deployment.md` |

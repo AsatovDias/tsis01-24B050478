@@ -1,9 +1,10 @@
-Automated checks — 2026-12-04T17:06:26.337Z
+Automated checks — 2026-12-04T18:47:43.831Z
 Base URL: http://localhost:8000
-Result: 34/34 passed
+Result: 36/36 passed
 
 PASS  S-01    All three languages have the same keys and every used key is translated
          79 keys used, 84 defined
+PASS  S-04    Privacy statement mentions the hosting provider's technical cookie in kk/ru/en (D-02)
 PASS  S-02    No insecure http:// URLs in site files
 PASS  S-03    No secrets (keys, tokens, passwords) in repository files
 PASS  B-01    Home page loads (HTTP 200)
@@ -29,6 +30,8 @@ PASS  B-05    Chosen language persists after reload
          after reload: ru
 PASS  B-06    ?lang=kk opens the site in Kazakh
          html lang=kk
+PASS  B-16    Hosting parameter ?i=1 is removed from the URL (D-03)
+         search=?lang=kk
 PASS  B-07    Every in-page navigation link points to an existing section
 PASS  B-08    Clicking a nav link scrolls the section into view (desktop)
 PASS  B-09    Every image has alt text and loads

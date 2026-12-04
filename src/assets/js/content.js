@@ -89,7 +89,7 @@ window.SITE_CONTENT = {
     "form.subject": "Message from your website",
 
     "privacy.title": "Privacy",
-    "privacy.p1": "This site uses no cookies, analytics or third-party scripts. Your language choice is saved only in your own browser.",
+    "privacy.p1": "My code sets no cookies and uses no analytics or third-party scripts. The free hosting provider (InfinityFree) adds one technical cookie for its anti-bot check. Your language choice is saved only in your own browser.",
     "privacy.p2": "The contact form does not send anything to a server: it only prepares a message in your email app.",
     "privacy.p3": "I publish only information I am comfortable sharing. There is no phone number, home address, grades or documents here.",
 
@@ -186,7 +186,7 @@ window.SITE_CONTENT = {
     "form.subject": "Сообщение с вашего сайта",
 
     "privacy.title": "Конфиденциальность",
-    "privacy.p1": "Сайт не использует cookies, аналитику и сторонние скрипты. Выбранный язык сохраняется только в вашем браузере.",
+    "privacy.p1": "Мой код не ставит cookies и не использует аналитику и сторонние скрипты. Бесплатный хостинг (InfinityFree) добавляет одну техническую cookie для своей защиты от ботов. Выбранный язык сохраняется только в вашем браузере.",
     "privacy.p2": "Форма обратной связи ничего не отправляет на сервер: она лишь готовит письмо в вашем почтовом приложении.",
     "privacy.p3": "Я публикую только ту информацию, которой готов делиться. Здесь нет номера телефона, домашнего адреса, оценок и документов.",
 
@@ -283,7 +283,7 @@ window.SITE_CONTENT = {
     "form.subject": "Сайтыңыздан хабарлама",
 
     "privacy.title": "Құпиялылық",
-    "privacy.p1": "Сайт cookie файлдарын, аналитиканы және бөгде скрипттерді пайдаланбайды. Таңдаған тіліңіз тек өз браузеріңізде сақталады.",
+    "privacy.p1": "Менің кодым cookie файлдарын орнатпайды, аналитиканы және бөгде скрипттерді пайдаланбайды. Тегін хостинг (InfinityFree) боттардан қорғау үшін бір техникалық cookie қосады. Таңдаған тіліңіз тек өз браузеріңізде сақталады.",
     "privacy.p2": "Кері байланыс формасы серверге ештеңе жібермейді: ол тек пошта қолданбаңызда хат дайындайды.",
     "privacy.p3": "Мен тек бөлісуге дайын ақпаратты жариялаймын. Мұнда телефон нөмірі, үй мекенжайы, бағалар және құжаттар жоқ.",
 

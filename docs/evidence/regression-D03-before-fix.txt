@@ -1,0 +1,67 @@
+Automated checks — 2026-12-04T18:48:03.539Z
+Base URL: http://localhost:8002
+Result: 35/36 passed
+
+PASS  S-01    All three languages have the same keys and every used key is translated
+         79 keys used, 84 defined
+PASS  S-04    Privacy statement mentions the hosting provider's technical cookie in kk/ru/en (D-02)
+PASS  S-02    No insecure http:// URLs in site files
+PASS  S-03    No secrets (keys, tokens, passwords) in repository files
+PASS  B-01    Home page loads (HTTP 200)
+         status 200
+PASS  B-02    UTF-8 charset meta, viewport meta and meaningful <title>
+         {"charset":"UTF-8","hasCharsetMeta":true,"viewport":true,"title":"Dias Assat — Computer Systems and Software student at KBTU"}
+PASS  B-03    All 8 data-section blocks present
+         intro, education, subjects, activities, projects, plans, contact, privacy
+PASS  B-04    data-testid markers lang-kk / lang-ru / lang-en / menu present
+PASS  B-L-kk  Switch to KK: <html lang>, all texts, title and alt change
+         html lang=kk; untranslated=0
+PASS  B-P-kk  Portrait keeps a 1:1 round shape in KK (desktop)
+         160×160
+PASS  B-L-ru  Switch to RU: <html lang>, all texts, title and alt change
+         html lang=ru; untranslated=0
+PASS  B-P-ru  Portrait keeps a 1:1 round shape in RU (desktop)
+         160×160
+PASS  B-L-en  Switch to EN: <html lang>, all texts, title and alt change
+         html lang=en; untranslated=0
+PASS  B-P-en  Portrait keeps a 1:1 round shape in EN (desktop)
+         160×160
+PASS  B-05    Chosen language persists after reload
+         after reload: ru
+PASS  B-06    ?lang=kk opens the site in Kazakh
+         html lang=kk
+FAIL  B-16    Hosting parameter ?i=1 is removed from the URL (D-03)
+         search=?i=1&lang=kk
+PASS  B-07    Every in-page navigation link points to an existing section
+PASS  B-08    Clicking a nav link scrolls the section into view (desktop)
+PASS  B-09    Every image has alt text and loads
+         1 image(s)
+PASS  B-10    External links use HTTPS and open safely in a new tab
+         6 external link(s)
+PASS  B-11    First Tab focuses the skip link (keyboard access)
+         focused .skip-link
+PASS  B-12    Empty contact form shows 3 validation messages and does not send
+         Please enter your name (at least 2 characters). | Please enter a valid email address, for example name@example.com. | Please write a message (at least 10 characters).
+PASS  B-13    Validation messages are re-translated when the language changes
+         Дұрыс email енгізіңіз, мысалы name@example.com.
+PASS  B-14    Invalid email is rejected while valid fields pass
+         [false,true,false]
+PASS  B-15    Valid form clears errors and shows the confirmation (mail app opens)
+         errors=0; status="Қазір пошта қолданбаңыз ашылуы керек. Ашылмаса, diasasat@gmail.com мекенжайына жазыңыз."
+PASS  M-kk    375 px, KK: no horizontal scrolling
+         scrollWidth=375 clientWidth=375
+PASS  M-ru    375 px, RU: no horizontal scrolling
+         scrollWidth=375 clientWidth=375
+PASS  M-en    375 px, EN: no horizontal scrolling
+         scrollWidth=375 clientWidth=375
+PASS  M-02    Mobile menu button opens the nav, a link closes it
+         before=false open=true closedAfterClick=true
+PASS  M-03    Language buttons are visible on mobile without opening the menu
+PASS  D-01    Desktop 1440 px: navigation visible, menu button hidden
+PASS  E-01    404 page loads and switches language
+         {"lang":"ru","h1":"Страница не найдена"}
+PASS  E-02    With localStorage blocked the language switch still works
+         html lang=ru
+PASS  A-01    Colour contrast of text pairs meets WCAG AA (>= 4.5:1)
+         light text 16.6; light muted 6.6; light muted on surface 6.1; light accent 8.7; light error 6.1; button text 8.7; dark text 15.4; dark muted 8.1; dark accent 8.9; dark button 9.1
+PASS  C-01    No JavaScript errors in the console during all checks
