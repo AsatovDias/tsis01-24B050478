@@ -59,31 +59,52 @@
   }
 
   /* ---------- Contact form (client-side only, opens mail app) ---------- */
-  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  // One rule per field: the check and the dictionary key of its error message.
+  var RULES = {
+    name: { valid: function (v) { return v.length >= 2; }, error: "form.err.name" },
+    email: { valid: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }, error: "form.err.email" },
+    message: { valid: function (v) { return v.length >= 10; }, error: "form.err.message" }
+  };
+  var FIELDS = Object.keys(RULES);
 
-  function validate(form) {
-    var name = form.elements.name.value.trim();
-    var email = form.elements.email.value.trim();
-    var message = form.elements.message.value.trim();
-    return {
-      name: name.length >= 2 ? null : "form.err.name",
-      email: EMAIL_RE.test(email) ? null : "form.err.email",
-      message: message.length >= 10 ? null : "form.err.message"
-    };
+  function readValues(form) {
+    var values = {};
+    FIELDS.forEach(function (field) {
+      values[field] = form.elements[field].value.trim();
+    });
+    return values;
+  }
+
+  function validate(values) {
+    var errors = {};
+    FIELDS.forEach(function (field) {
+      errors[field] = RULES[field].valid(values[field]) ? null : RULES[field].error;
+    });
+    return errors;
+  }
+
+  // Shows a translated message in a box and remembers its key for re-translation.
+  function setMessage(box, key) {
+    if (key) box.setAttribute("data-msg-key", key);
+    else box.removeAttribute("data-msg-key");
+    box.textContent = key ? tr(key) : "";
   }
 
   function showErrors(form, errors) {
     var firstInvalid = null;
-    ["name", "email", "message"].forEach(function (field) {
+    FIELDS.forEach(function (field) {
       var input = form.elements[field];
-      var box = document.getElementById("err-" + field);
-      var key = errors[field];
-      input.setAttribute("aria-invalid", key ? "true" : "false");
-      box.setAttribute("data-error-key", key || "");
-      box.textContent = key ? tr(key) : "";
-      if (key && !firstInvalid) firstInvalid = input;
+      input.setAttribute("aria-invalid", errors[field] ? "true" : "false");
+      setMessage(document.getElementById("err-" + field), errors[field]);
+      if (errors[field] && !firstInvalid) firstInvalid = input;
     });
     return firstInvalid;
+  }
+
+  function mailtoLink(values) {
+    var subject = tr("form.subject") + " — " + values.name;
+    var body = values.message + "\n\n— " + values.name + " <" + values.email + ">";
+    return "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   }
 
   function initForm() {
@@ -93,29 +114,22 @@
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();
-      status.textContent = "";
-      status.removeAttribute("data-status-key");
-      var firstInvalid = showErrors(form, validate(form));
+      var values = readValues(form);
+      var firstInvalid = showErrors(form, validate(values));
       if (firstInvalid) {
+        setMessage(status, null);
         firstInvalid.focus();
         return;
       }
-      var subject = tr("form.subject") + " — " + form.elements.name.value.trim();
-      var body = form.elements.message.value.trim() + "\n\n— " + form.elements.name.value.trim() + " <" + form.elements.email.value.trim() + ">";
-      status.setAttribute("data-status-key", "form.ok");
-      status.textContent = tr("form.ok");
-      window.location.href =
-        "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      setMessage(status, "form.ok");
+      window.location.href = mailtoLink(values);
     });
 
-    // Re-translate visible messages when the language changes.
+    // Re-translate every visible message when the language changes.
     document.addEventListener("langchange", function () {
-      form.querySelectorAll("[data-error-key]").forEach(function (box) {
-        var key = box.getAttribute("data-error-key");
-        box.textContent = key ? tr(key) : "";
+      form.querySelectorAll("[data-msg-key]").forEach(function (box) {
+        box.textContent = tr(box.getAttribute("data-msg-key"));
       });
-      var statusKey = status.getAttribute("data-status-key");
-      if (statusKey) status.textContent = tr(statusKey);
     });
   }
 

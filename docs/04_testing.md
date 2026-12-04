@@ -34,7 +34,8 @@ Script: [`tests/check-site.mjs`](../tests/check-site.mjs) (Playwright, real Chro
 | 2 — new regression test B-P-* on first output | `localhost`, first output | 31/34, **3 FAIL** (D-01) | [`evidence/regression-D01-before-fix.txt`](evidence/regression-D01-before-fix.txt) |
 | 3 — after D-01 fix, 4 Dec 2026 | `localhost`, commit `671bb25` | 34/34 passed | (superseded by run 5) |
 | 4 — new test B-16 on the code before the D-03 fix | `localhost` | 35/36, **1 FAIL** (D-03) | [`evidence/regression-D03-before-fix.txt`](evidence/regression-D03-before-fix.txt) |
-| 5 — after D-02/D-03 fixes, 4 Dec 2026 | `localhost` | 36/36 passed | [`evidence/automated-checks-local.txt`](evidence/automated-checks-local.txt) |
+| 5 — after D-02/D-03/D-04 fixes, 4–5 Dec 2026 | `localhost` | 37/37 passed | (superseded by run 6) |
+| 6 — after refactoring, 5 Dec 2026 | `localhost` | 37/37 passed; screenshots compared pixel by pixel | [`evidence/automated-checks-local.txt`](evidence/automated-checks-local.txt), [`evidence/refactor-pixel-diff.txt`](evidence/refactor-pixel-diff.txt) |
 
 Groups of checks: `S-*` static source checks (translation parity, no `http://`, no secrets) · `B-*` desktop browser checks · `B-L-*` language switching · `B-P-*` portrait shape · `M-*` mobile 375 px · `D-01` desktop navigation · `E-*` error handling (404, blocked storage) · `A-01` colour contrast · `C-01` no console errors.
 

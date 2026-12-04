@@ -1,0 +1,12 @@
+Pixel comparison of the check screenshots before (run 5) and after the refactoring (run 6), 2026-12-05
+
+404-ru.png identical
+desktop-en.png identical
+desktop-kk.png differs (283, 192, 440, 332)
+desktop-ru.png identical
+mobile-en.png identical
+mobile-kk.png identical
+mobile-menu-open.png identical
+mobile-ru.png identical
+
+desktop-kk.png: the same region (283,192)-(440,332) also differs between two runs BEFORE the refactoring (run 4 vs run 5); max channel difference 3/255 = photo anti-aliasing noise on the first screenshot, not a behaviour change.
