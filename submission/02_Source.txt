@@ -1,2 +1,4 @@
-Repository: https://github.com/
-Vibe platform project: https://
+Repository: https://github.com/AsatovDias/tsis01-24B050478
+Vibe platform project: https://claude.ai/code/session_01PZpXXXfMdqRYYjwdQWyfbh
+Vibe platform: Claude (claude.ai), model Claude Opus 5.5
+Release: tag v1.0

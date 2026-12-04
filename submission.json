@@ -1,17 +1,21 @@
 {
-  "student_id": "",
-  "full_name": "",
-  "group": "",
-  "site_url": "https://",
-  "repo_url": "https://github.com/",
+  "student_id": "24B050478",
+  "full_name": "Dias Assat",
+  "group": "Tue, 13 - 16",
+  "site_url": "https://24b050478.freedev.app",
+  "repo_url": "https://github.com/AsatovDias/tsis01-24B050478",
   "release_tag": "v1.0",
-  "vibe_platform": "",
-  "vibe_project_url": "",
+  "vibe_platform": "Claude (claude.ai)",
+  "vibe_project_url": "https://claude.ai/code/session_01PZpXXXfMdqRYYjwdQWyfbh",
   "languages": [
     "kk",
     "ru",
     "en"
   ],
   "has_auth": false,
-  "known_limitations": []
+  "known_limitations": [
+    "Non-English text is applied by JavaScript; without JavaScript the site shows English only",
+    "The contact form opens the visitor's email app (mailto:) and needs one to be configured",
+    "InfinityFree shows a JavaScript security check on the first visit and may be slow or briefly unavailable"
+  ]
 }

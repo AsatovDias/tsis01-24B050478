@@ -1,4 +1,7 @@
-URL: https://
+URL: https://24b050478.freedev.app
 Commit: v1.0
-Test credentials: see submission form / not required
+Test credentials: not required (the site has no login)
 Known limitations:
+- Non-English text is applied by JavaScript; without JavaScript the site shows English only
+- The contact form opens the visitor's email app (mailto:) and needs one to be configured
+- InfinityFree shows a JavaScript security check on the first visit and may be slow or briefly unavailable
