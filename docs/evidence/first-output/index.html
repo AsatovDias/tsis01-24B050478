@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dias Assat — Computer Systems and Software student at KBTU</title>
+  <meta name="description" content="Personal website of Dias Assat: education at KBTU, subjects, projects, activities and future plans.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/content.js" defer></script>
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body data-title-key="meta.title" data-desc-key="meta.description">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top">Dias Assat</a>
+
+      <button class="menu-toggle" type="button" data-testid="menu" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-icon" aria-hidden="true"></span>
+        <span data-i18n="nav.menu">Menu</span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation" data-i18n-attr="aria-label:nav.label">
+        <ul>
+          <li><a href="#education" data-i18n="nav.education">Education</a></li>
+          <li><a href="#subjects" data-i18n="nav.subjects">Subjects</a></li>
+          <li><a href="#activities" data-i18n="nav.activities">Activities</a></li>
+          <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="#plans" data-i18n="nav.plans">Plans</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="lang-switch" role="group" aria-label="Choose language" data-i18n-attr="aria-label:lang.label">
+        <button type="button" data-testid="lang-kk" data-lang="kk" lang="kk" aria-pressed="false">KK</button>
+        <button type="button" data-testid="lang-ru" data-lang="ru" lang="ru" aria-pressed="false">RU</button>
+        <button type="button" data-testid="lang-en" data-lang="en" lang="en" aria-pressed="true">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="top" class="intro" data-section="intro" aria-labelledby="intro-heading">
+      <picture>
+        <source srcset="assets/img/dias-assat.webp" type="image/webp">
+        <img class="portrait" src="assets/img/dias-assat.jpg" width="160" height="160"
+             alt="Portrait photo of Dias Assat" data-i18n-attr="alt:intro.photoAlt">
+      </picture>
+      <div class="intro-text">
+        <p class="eyebrow" data-i18n="intro.hello">Hi, I'm</p>
+        <h1 id="intro-heading">Dias Assat</h1>
+        <p class="role" data-i18n="intro.role">3rd-year Computer Systems and Software student at KBTU</p>
+        <p data-i18n="intro.text">I like building practical tools for developers — from command-line utilities to a local gateway for AI coding assistants. This site is a short overview of my education, coursework, projects and plans.</p>
+      </div>
+    </section>
+
+    <section id="education" class="block reveal" data-section="education" aria-labelledby="education-heading">
+      <h2 id="education-heading" data-i18n="edu.title">Education</h2>
+      <ol class="timeline">
+        <li>
+          <h3 data-i18n="edu.kbtu.name">Kazakh-British Technical University (KBTU)</h3>
+          <p class="meta" data-i18n="edu.kbtu.meta">Bachelor's programme · Computer Systems and Software · 3rd year</p>
+          <p data-i18n="edu.kbtu.text">Currently studying machine learning, computer architecture and databases on top of a systems programming background.</p>
+        </li>
+        <li>
+          <h3 data-i18n="edu.school.name">Iqanat High School of Burabay (IQHSB)</h3>
+          <p class="meta" data-i18n="edu.school.meta">Previous school · Burabay</p>
+          <p data-i18n="edu.school.text">Where I finished secondary school before entering KBTU.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="subjects" class="block reveal" data-section="subjects" aria-labelledby="subjects-heading">
+      <h2 id="subjects-heading" data-i18n="subj.title">Subjects</h2>
+      <p class="lead" data-i18n="subj.lead">A selection of my courses: completed, in progress and chosen electives.</p>
+
+      <div class="subject-groups">
+        <div class="subject-group">
+          <h3 data-i18n="subj.completed">Completed</h3>
+          <ul class="plain">
+            <li><strong data-i18n="subj.os.name">Operating Systems and Systems Programming</strong>
+              <span data-i18n="subj.os.desc">Processes and threads, memory management, file systems and system calls.</span></li>
+            <li><strong data-i18n="subj.rde.name">Responsible Digital Entrepreneurship</strong>
+              <span data-i18n="subj.rde.desc">Building digital products and businesses with attention to users, ethics and social impact.</span></li>
+          </ul>
+        </div>
+        <div class="subject-group">
+          <h3 data-i18n="subj.current">In progress</h3>
+          <ul class="plain">
+            <li><strong data-i18n="subj.ml.name">Introduction to Machine Learning</strong>
+              <span data-i18n="subj.ml.desc">Core supervised and unsupervised methods and how to evaluate models.</span></li>
+            <li><strong data-i18n="subj.arch.name">Computer Architecture</strong>
+              <span data-i18n="subj.arch.desc">How processors, instruction sets and the memory hierarchy work underneath software.</span></li>
+            <li><strong data-i18n="subj.db.name">Databases</strong>
+              <span data-i18n="subj.db.desc">Relational modelling, SQL, normalization and transactions.</span></li>
+          </ul>
+        </div>
+        <div class="subject-group">
+          <h3 data-i18n="subj.electives">Chosen electives</h3>
+          <ul class="plain">
+            <li><strong data-i18n="subj.dl.name">Deep Learning</strong>
+              <span data-i18n="subj.dl.desc">Neural networks, how they are trained, and modern architectures.</span></li>
+            <li><strong data-i18n="subj.neuro.name">Introduction to Neuroscience</strong>
+              <span data-i18n="subj.neuro.desc">How the nervous system and the brain process information.</span></li>
+            <li><strong data-i18n="subj.be.name">Business English</strong>
+              <span data-i18n="subj.be.desc">Professional communication, writing and presentations in English.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="activities" class="block reveal" data-section="activities" aria-labelledby="activities-heading">
+      <h2 id="activities-heading" data-i18n="act.title">Achievements and activities</h2>
+      <div class="two-col">
+        <div>
+          <h3 data-i18n="act.achievements">Achievements</h3>
+          <ul class="ticks">
+            <li data-i18n="act.ach1">Finalist of the Iqanat olympiad (2021)</li>
+            <li data-i18n="act.ach2">Silver at the SDG Impact Hackathon</li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-i18n="act.interests">Interests and extracurricular</h3>
+          <ul class="ticks">
+            <li data-i18n="act.chess">Chess</li>
+            <li data-i18n="act.football">Football</li>
+            <li data-i18n="act.building">My main hobby: turning ideas into working side projects</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="block reveal" data-section="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading" data-i18n="proj.title">Projects</h2>
+      <p class="lead" data-i18n="proj.lead">Open-source work on my GitHub.</p>
+      <ul class="projects">
+        <li class="project">
+          <h3>trimbar <span class="tag">Go</span></h3>
+          <p data-i18n="proj.trimbar.desc">Local-first gateway between Claude Code and the Anthropic API. Records token usage, cache hits and cost in a local SQLite database and shows them in a web dashboard.</p>
+          <a href="https://github.com/AsatovDias/trimbar" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.view">View on GitHub</span> <span class="visually-hidden" data-i18n="newtab">(opens in a new tab)</span></a>
+        </li>
+        <li class="project">
+          <h3>text-processor-go <span class="tag">Go</span></h3>
+          <p data-i18n="proj.textproc.desc">Command-line text processor written in Go.</p>
+          <a href="https://github.com/AsatovDias/text-processor-go" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.view">View on GitHub</span> <span class="visually-hidden" data-i18n="newtab">(opens in a new tab)</span></a>
+        </li>
+        <li class="project">
+          <h3>Soup</h3>
+          <p data-i18n="proj.soup.desc">Job queue for training tasks.</p>
+          <a href="https://github.com/AsatovDias/Soup" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.view">View on GitHub</span> <span class="visually-hidden" data-i18n="newtab">(opens in a new tab)</span></a>
+        </li>
+      </ul>
+    </section>
+
+    <section id="plans" class="block reveal" data-section="plans" aria-labelledby="plans-heading">
+      <h2 id="plans-heading" data-i18n="plans.title">Future plans</h2>
+      <p data-i18n="plans.p1">Next, I plan to apply for a Master's degree at Nazarbayev University.</p>
+      <p data-i18n="plans.p2">In the long run, my goal is to grow into a strong software engineer who builds reliable and useful systems.</p>
+    </section>
+
+    <section id="contact" class="block reveal" data-section="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading" data-i18n="contact.title">Contact</h2>
+      <p class="lead" data-i18n="contact.lead">The easiest way to reach me is by email or LinkedIn. You can also use the form below: it only opens your own email app, nothing is stored on this site.</p>
+
+      <ul class="contact-links">
+        <li><span data-i18n="contact.email">Email</span>: <a href="mailto:diasasat@gmail.com">diasasat@gmail.com</a></li>
+        <li>LinkedIn: <a href="https://www.linkedin.com/in/dias-assat-5711922a9/" target="_blank" rel="noopener noreferrer">dias-assat <span class="visually-hidden" data-i18n="newtab">(opens in a new tab)</span></a></li>
+        <li>GitHub: <a href="https://github.com/AsatovDias" target="_blank" rel="noopener noreferrer">AsatovDias <span class="visually-hidden" data-i18n="newtab">(opens in a new tab)</span></a></li>
+      </ul>
+
+      <form id="contact-form" class="contact-form" novalidate>
+        <div class="field">
+          <label for="cf-name" data-i18n="form.name">Your name</label>
+          <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="err-name">
+          <p id="err-name" class="field-error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="cf-email" data-i18n="form.email">Your email</label>
+          <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="err-email">
+          <p id="err-email" class="field-error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="cf-message" data-i18n="form.message">Message</label>
+          <textarea id="cf-message" name="message" rows="5" maxlength="2000" required aria-describedby="err-message"></textarea>
+          <p id="err-message" class="field-error" aria-live="polite"></p>
+        </div>
+        <button class="button" type="submit" data-i18n="form.submit">Write an email</button>
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="privacy" class="block reveal" data-section="privacy" aria-labelledby="privacy-heading">
+      <h2 id="privacy-heading" data-i18n="privacy.title">Privacy</h2>
+      <p data-i18n="privacy.p1">This site uses no cookies, analytics or third-party scripts. Your language choice is saved only in your own browser.</p>
+      <p data-i18n="privacy.p2">The contact form does not send anything to a server: it only prepares a message in your email app.</p>
+      <p data-i18n="privacy.p3">I publish only information I am comfortable sharing. There is no phone number, home address, grades or documents here.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p data-i18n="footer.text">© 2026 Dias Assat. Built for the KBTU Software Engineering course (TSIS #01).</p>
+    <a href="#top" data-i18n="footer.top">Back to top</a>
+  </footer>
+</body>
+</html>
