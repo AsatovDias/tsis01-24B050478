@@ -4,7 +4,7 @@
 
 | Platform | Use | URL | HTTPS |
 | --- | --- | --- | --- |
-| InfinityFree (free plan) | Website hosting, free subdomain | https://24b050478.freedev.app | to be confirmed after upload |
+| InfinityFree (free plan) | Website hosting, free subdomain | https://24b050478.freedev.app | yes — platform-wide certificate for free subdomains |
 | GitHub | Public source repository | https://github.com/AsatovDias/tsis01-24B050478 | yes |
 | Claude (claude.ai) | Vibe-coding platform | https://claude.ai | yes |
 
@@ -12,14 +12,16 @@ No host, domain or subscription was bought.
 
 ## Deployment steps
 
-1. Create a free InfinityFree account → **Create Account** → choose a free subdomain `24b050478` on `freedev.app`.
-2. In **SSL Certificates**, request the free certificate for the subdomain and wait until it is issued and installed (needed for HTTPS).
-3. **Manage → File Manager → `htdocs/`**: delete the default `index2.html` placeholder, then upload the **contents** of `src/`: `index.html`, `404.html`, `.htaccess` and the whole `assets/` folder (keep the folder structure).
-4. Open `https://24b050478.freedev.app` and run the hosted-site checks below.
+What was actually done on 4 December 2026:
+
+1. InfinityFree → **Hosting Accounts → Create Account** → plan **InfinityFree ($0)** → free subdomain `24b050478` + extension `freedev.app` → availability checked → account created (hosting username kept private, not in this repository).
+2. **SSL Certificates → New SSL Certificate** for `24b050478.freedev.app`: InfinityFree answered that free subdomains no longer support custom certificates and are **automatically protected by a system-wide certificate**. No separate certificate was needed; HTTPS works out of the box.
+3. **File Manager → `htdocs/`**: deleted the two placeholders (`index2.html`, `files for your website should be uploaded here!`), then **Upload & Unzip** of an archive of `src/` into `htdocs/` (≈ 23:15). Result: `assets/`, `.htaccess`, `404.html`, `index.html` — the same structure as `src/`.
+4. Opened `https://24b050478.freedev.app` in Chrome (≈ 23:26): the site loaded over HTTPS and switched to Russian ([`evidence/deployed-ru-desktop.png`](evidence/deployed-ru-desktop.png)).
 
 ## Public URL
 
-https://24b050478.freedev.app — to be confirmed after deployment.
+https://24b050478.freedev.app (live since 4 December 2026, ≈ 23:26 UTC+5).
 
 ## Release tag
 
@@ -27,12 +29,12 @@ https://24b050478.freedev.app — to be confirmed after deployment.
 
 ## Launch date
 
-To be filled in at launch (planned: 5–6 December 2026).
+4 December 2026 — first public deployment. The final release `v1.0` is tagged after iteration 2.
 
 ## Screenshots
 
 Local screenshots (pre-launch): `evidence/desktop-*.png`, `evidence/mobile-*.png`.
-Hosted-site screenshots will be added to `evidence/` (prefix `deployed-`).
+Hosted site: [`evidence/deployed-ru-desktop.png`](evidence/deployed-ru-desktop.png) (first load, Russian, desktop). More hosted-site screenshots are added with the prefix `deployed-`.
 
 ## Checks on hosted site
 
@@ -40,7 +42,10 @@ To be recorded after deployment: every language, every navigation path, all asse
 
 ## Hosting limitations
 
-- InfinityFree shows a JavaScript security check on the first visit and sets a technical cookie (`__test`); some automated tools without JavaScript may see that page instead of the site.
+- InfinityFree shows a JavaScript security check on the first visit and sets a technical cookie (`__test`). **Observed:** a non-JavaScript fetch tool (the AI agent's web fetcher) could not retrieve the site at all on 4 Dec 2026; real browsers work. After the check InfinityFree redirects to `/?i=1`, which is why the first URL looked like `/?i=1&lang=ru`.
+- Free subdomains use InfinityFree's shared system-wide certificate; a custom certificate cannot be installed.
+- "Members Area is unreachable" banner was shown in the InfinityFree dashboard on 4 Dec 2026 (temporary platform incident); account creation still worked.
+- New domains may take up to 72 hours to resolve everywhere because of DNS caching (here it worked within ~10 minutes).
 - The free plan has daily hit limits and occasional downtime; there is no SLA.
 - `mail()` is disabled on the free plan — one reason the contact form uses `mailto:`.
 - Changes to `.htaccess` headers depend on InfinityFree's Apache modules; headers are wrapped in `<IfModule>` so the site keeps working if a module is unavailable.
