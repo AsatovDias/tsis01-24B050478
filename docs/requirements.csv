@@ -1,1 +1,40 @@
 id,type,parent,text,priority,iteration
+FR-01,FR,,"Visitor can switch language (kk, ru, en) on every page and <html lang> follows the choice",high,1
+FR-02,FR,,"Intro section shows name, study programme, a short introduction and a photo",high,1
+FR-03,FR,,"Education section shows KBTU, major, year of study and previous high school",high,1
+FR-04,FR,,"Subjects section lists completed, current and elective subjects with short accurate descriptions",high,1
+FR-05,FR,,"Activities section lists achievements, hobbies and extracurricular activities",high,1
+FR-06,FR,,Projects section links to public GitHub repositories that are safe to publish,high,1
+FR-07,FR,,Plans section describes future study and career plans,high,1
+FR-08,FR,,"Contact section offers email, LinkedIn, GitHub and a contact form with input validation",high,1
+FR-09,FR,,Privacy section states what data the site does and does not collect,high,1
+FR-10,FR,,Language choice is remembered in the browser and can be set with the ?lang= URL parameter,medium,1
+FR-11,FR,,404 page in three languages with a link back to the home page,low,1
+NFR-01,NFR,,Responsiveness: no horizontal scrolling at 375 px; layout works from 320 px to 1920 px,high,1
+NFR-02,NFR,,Usability: every section is reachable from the navigation in one click and the language switcher is always visible,high,1
+NFR-03,NFR,,"Accessibility: semantic landmarks, alt text, skip link, visible focus, form labels, text contrast at least 4.5:1",high,1
+NFR-04,NFR,,"Privacy: no cookies, analytics or trackers; no phone, address, grades or documents published",high,1
+NFR-05,NFR,,"Security: HTTPS only, no http:// assets, no secrets in the repository, security headers, validated input",high,2
+NFR-06,NFR,,"Performance: page weight under 300 KB, no external requests, scripts deferred",medium,1
+NFR-07,NFR,,Maintainability: content separated from markup and styles; no build step or dependencies; conventions documented,medium,1
+NFR-08,NFR,,"Compatibility: works in current Chrome, Edge, Firefox and mobile Safari/Chrome",medium,2
+US-01,US,FR-01,"As a visitor I want to read the site in my language (kk, ru or en)",high,1
+AC-01,AC,US-01,"Given the home page, When I select KK, Then all text is Kazakh and html lang is kk",high,1
+AC-02,AC,US-01,"Given the home page, When I select RU, Then all text is Russian and html lang is ru",high,1
+AC-03,AC,US-01,"Given the home page, When I select EN, Then all text is English and html lang is en",high,1
+AC-04,AC,US-01,"Given I selected RU, When I reload the page, Then the page is still in Russian",medium,1
+US-02,US,FR-03,As a teacher or recruiter I want to see the education quickly,high,1
+AC-05,AC,US-02,"Given any screen size, When I choose Education in the navigation, Then the section with KBTU, major, year and previous school is shown",high,1
+US-03,US,FR-06,As a recruiter I want to open the student's projects,high,1
+AC-06,AC,US-03,"Given the projects section, When I click a project link, Then the GitHub repository opens over HTTPS in a new tab",high,1
+US-04,US,FR-08,As a visitor I want to contact Dias without giving my data to the site,high,1
+AC-07,AC,US-04,"Given an empty or invalid form, When I submit, Then translated error messages are shown and nothing is sent",high,1
+AC-08,AC,US-04,"Given valid input, When I submit, Then a confirmation is shown and my email app opens with a prepared message",high,1
+US-05,US,NFR-01,As a phone user I want to read the site comfortably,high,1
+AC-09,AC,US-05,"Given a 375 px screen, When the page loads in any language, Then there is no horizontal scrolling and the menu button opens the navigation",high,1
+US-06,US,NFR-03,As a keyboard or screen-reader user I want to use every feature,high,1
+AC-10,AC,US-06,"Given keyboard only, When I press Tab, Then the skip link is focused first, focus is visible and every image has alt text",high,1
+US-07,US,FR-09,As a visitor I want to know what happens with my data,medium,1
+AC-11,AC,US-07,"Given the privacy section, When I read it in any language, Then it says that no cookies or analytics are used and form data is not stored",medium,1
+US-08,US,FR-11,As a visitor who followed a broken link I want a way back,low,2
+AC-12,AC,US-08,"Given a URL that does not exist, When it opens, Then a 404 page in my language offers a link to the home page",low,2
