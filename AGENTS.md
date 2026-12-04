@@ -30,6 +30,7 @@ Re-render diagrams after editing a `.mmd` file: `npx @mermaid-js/mermaid-cli -i 
 - CSS: plain CSS in `style.css`, mobile-first, colours only through the CSS variables in `:root` (light and dark), respect `prefers-reduced-motion`.
 - JS: vanilla ES5-compatible style inside an IIFE, `"use strict"`, no globals except `SITE_CONTENT` and `I18N`; wrap `localStorage` in `try/catch`.
 - All URLs `https://`; external links get `target="_blank" rel="noopener noreferrer"` plus the hidden "(opens in a new tab)" text.
+- After changing any file in `assets/css` or `assets/js`, bump `?v=X.Y` on its `<link>`/`<script>` in **both** `index.html` and `404.html` (cache busting, see D-04).
 - No inline scripts or styles (the Content-Security-Policy in `.htaccess` allows only `'self'`).
 - Files are UTF-8; commit messages: `type(scope): summary` (`feat`, `fix`, `docs`, `test`, `refactor`, `evidence`).
 

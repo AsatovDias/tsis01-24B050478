@@ -23,7 +23,9 @@ Options -Indexes
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 </IfModule>
 
-# Cache static assets for a week
+# Cache static assets for a week.
+# CSS/JS links in the HTML carry ?v=X.Y; bump it on every change (D-04),
+# otherwise returning visitors keep the old files for up to 7 days.
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType text/css "access plus 7 days"

@@ -44,6 +44,15 @@ const htmlText = Object.fromEntries(htmlFiles.map((f) => [f, fs.readFileSync(pat
 }
 
 {
+  // Regression test for D-04: every local CSS/JS reference is versioned (cache busting)
+  const unversioned = [];
+  for (const [f, html] of Object.entries(htmlText)) {
+    for (const m of html.matchAll(/(?:href|src)="(\/?assets\/(?:css|js)\/[^"]+)"/g)) if (!/\?v=\d/.test(m[1])) unversioned.push(`${f}:${m[1]}`);
+  }
+  record("S-05", "CSS/JS links carry a ?v= version so updates bypass the 7-day browser cache (D-04)", unversioned.length === 0, unversioned.join(", "));
+}
+
+{
   // Regression test for D-02: the privacy text must mention the hosting cookie in every language
   const ok = LANGS.every((l) => /InfinityFree/.test(content[l]["privacy.p1"]) && /cookie/i.test(content[l]["privacy.p1"]));
   record("S-04", "Privacy statement mentions the hosting provider's technical cookie in kk/ru/en (D-02)", ok);

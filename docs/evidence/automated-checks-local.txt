@@ -1,9 +1,10 @@
-Automated checks — 2026-12-04T18:47:43.831Z
+Automated checks — 2026-12-04T18:54:55.203Z
 Base URL: http://localhost:8000
-Result: 36/36 passed
+Result: 37/37 passed
 
 PASS  S-01    All three languages have the same keys and every used key is translated
          79 keys used, 84 defined
+PASS  S-05    CSS/JS links carry a ?v= version so updates bypass the 7-day browser cache (D-04)
 PASS  S-04    Privacy statement mentions the hosting provider's technical cookie in kk/ru/en (D-02)
 PASS  S-02    No insecure http:// URLs in site files
 PASS  S-03    No secrets (keys, tokens, passwords) in repository files
