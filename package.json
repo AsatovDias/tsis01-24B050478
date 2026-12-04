@@ -6,7 +6,8 @@
   "scripts": {
     "serve": "python3 -m http.server 8000 --directory src",
     "check": "node tests/check-site.mjs http://localhost:8000 docs/evidence",
-    "check:deployed": "node tests/check-site.mjs https://24b050478.freedev.app docs/evidence"
+    "check:deployed": "node tests/check-site.mjs https://24b050478.freedev.app docs/evidence",
+    "build:submission": "node tools/build-submission.mjs"
   },
   "devDependencies": {
     "playwright": "^1.49.0"

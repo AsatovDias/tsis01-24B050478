@@ -25,22 +25,24 @@ https://24b050478.freedev.app (live since 4 December 2026, ≈ 23:26 UTC+5).
 
 ## Release tag
 
-`v1.0` — created after the deployed-site checks pass. Full SHA: recorded in the submission form and in `submission/04_Demo.txt`.
+`v1.0` — created by me with `git tag v1.0` + `git push origin v1.0` after the final hosted check T-36 passed. The full 40-character SHA (`git rev-parse v1.0`) is entered in the submission form. It cannot be written inside the tagged commit itself, because the SHA depends on the commit's content.
 
 ## Launch date
 
-4 December 2026 — first public deployment. The final release `v1.0` is tagged after iteration 2.
+First public deployment: 4 December 2026, ≈ 23:26 (UTC+5). Final release (site v3.3, repository tag `v1.0`): 5 December 2026.
 
 ## Screenshots
 
 Local screenshots (pre-launch): `evidence/desktop-*.png`, `evidence/mobile-*.png`.
-Hosted site: [`evidence/deployed-ru-desktop.png`](evidence/deployed-ru-desktop.png) (first load, Russian, desktop), [`evidence/deployed-kk-desktop.jpg`](evidence/deployed-kk-desktop.jpg) (Kazakh), [`evidence/deployed-404-kk.jpg`](evidence/deployed-404-kk.jpg) (404 page). More hosted-site screenshots are added with the prefix `deployed-`.
+Hosted site: [`evidence/deployed-ru-desktop.png`](evidence/deployed-ru-desktop.png) (first load, Russian, desktop), [`evidence/deployed-kk-desktop.jpg`](evidence/deployed-kk-desktop.jpg) (Kazakh), [`evidence/deployed-404-kk.jpg`](evidence/deployed-404-kk.jpg) (404 page), [`evidence/deployed-privacy-ru-fixed.jpg`](evidence/deployed-privacy-ru-fixed.jpg) (D-02 fix), [`evidence/deployed-final-en-desktop.jpg`](evidence/deployed-final-en-desktop.jpg) (final release, English). More hosted-site screenshots are added with the prefix `deployed-`.
 
 ## Checks on hosted site
 
-Done on 4 Dec 2026 in a real browser on the public HTTPS URL: all three languages, navigation anchors, all assets (HTTPS, 200), headers, HTTP→HTTPS redirect, form validation, 404 page. Results and the two defects found (D-02 cookie statement, D-03 `?i=1` in URL) are in [`04_testing.md`](04_testing.md#checks-on-the-deployed-site) and `tests.csv` T-18 … T-27. Mobile check on a real phone: pending (manual test).
+Done on 4 Dec 2026 in a real browser on the public HTTPS URL: all three languages, navigation anchors, all assets (HTTPS, 200), headers, HTTP→HTTPS redirect, form validation, 404 page. Results and the two defects found (D-02 cookie statement, D-03 `?i=1` in URL) are in [`04_testing.md`](04_testing.md#checks-on-the-deployed-site) and `tests.csv` T-18 … T-27. Later uploads and re-checks: v2 (D-02/D-03), v3 and v3.1 (D-04 caching), v3.2 (refactoring), **v3.3 = final release** (agentic-review fixes). Final hosted check T-36 on 5 Dec 2026: all markers, all three languages, privacy link, assets `?v=1.3`, HSTS and `no-cache` HTML — PASS. Manual test by another person: T-37 (laptop).
 
 ## Hosting limitations
+
+- InfinityFree sends `Cache-Control: max-age=2592000` (30 days) for HTML by default; overridden in `.htaccess` (D-04). Browsers that cached a page **before** that fix may show the old page until they reload once.
 
 - InfinityFree shows a JavaScript security check on the first visit and sets a technical cookie (`__test`). **Observed:** a non-JavaScript fetch tool (the AI agent's web fetcher) could not retrieve the site at all on 4 Dec 2026; real browsers work. After the check InfinityFree redirects to `/?i=1`, which is why the first URL looked like `/?i=1&lang=ru`.
 - Free subdomains use InfinityFree's shared system-wide certificate; a custom certificate cannot be installed.

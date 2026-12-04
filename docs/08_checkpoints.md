@@ -27,9 +27,13 @@
 ## 04 Quality
 
 - **Teacher review:** not held.
-- **Self-review:** to be recorded after the agentic review, translation review and manual user test (iteration 2).
+- **Self-review:** 5 Dec 2026, ≈ 00:20–00:35, after the deployed tests (T-18 … T-33), refactoring, the agentic review and the manual test.
+- **Reviewed:** traceability table (every AC → test), 37 executed tests, defects D-01 … D-05, agentic review R-01 … R-11, manual test by a friend (T-37).
+- **What changed:** 5 review suggestions accepted, 3 corrected, 3 rejected; D-05 found while applying them; contrast tests extended (A-01, A-02); privacy statement corrected (D-02).
 
 ## 05 Launch
 
 - **Teacher review:** not held.
-- **Self-review:** to be recorded after deployment and the hosted-site checks (iteration 2).
+- **Self-review:** 5 Dec 2026, after uploading the final site (v3.3) and the hosted check T-36.
+- **Reviewed:** public URL over HTTPS, HSTS and caching headers, all three languages, reflection, submission package (01–05), `submission.json`.
+- **What changed:** release tagged `v1.0`; known limitations written into `submission.json` and `04_Demo.txt`.

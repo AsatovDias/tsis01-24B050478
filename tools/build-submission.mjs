@@ -40,7 +40,7 @@ function section(file, { demote = true } = {}) {
 }
 
 const sub = JSON.parse(rd("submission.json"));
-const today = new Date().toISOString().slice(0, 10);
+const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Qyzylorda" });
 const titleBlock = (title) => `
 <div class="cover">
 <p class="course">KBTU · Software Engineering · TSIS #01</p>

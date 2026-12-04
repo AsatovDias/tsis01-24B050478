@@ -56,6 +56,7 @@ src/                 website exactly as uploaded to htdocs/
   assets/js/i18n.js      language switching
   assets/js/main.js      menu, animation, contact form
   assets/img/            portrait, favicon
+tools/build-submission.mjs  builds submission/01_Report.pdf and 03_AI_Evidence.pdf from docs/ and ai/ (npm run build:submission)
 tests/check-site.mjs Playwright checks (markers, languages, 375 px, form, 404, contrast …)
 docs/
   01_requirements.md … 08_checkpoints.md
