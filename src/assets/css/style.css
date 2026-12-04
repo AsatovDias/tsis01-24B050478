@@ -1,6 +1,6 @@
 /* =========================================================
    Dias Assat — personal site
-   Plain CSS, no framework. Mobile-first; one breakpoint at 860px.
+   Plain CSS, no framework. Mobile-first; one breakpoint at 1024px.
    ========================================================= */
 
 :root {
@@ -12,6 +12,7 @@
   --accent: #1f4e79;
   --accent-soft: #e6eef6;
   --on-accent: #ffffff;
+  --control-border: #7d8691;
   --error: #b3261e;
   --ok: #1e6b3a;
   --radius: 10px;
@@ -31,6 +32,7 @@
     --accent: #8cb8e3;
     --accent-soft: #1d2a38;
     --on-accent: #0d1117;
+    --control-border: #6b7480;
     --error: #ff8a80;
     --ok: #7fd49b;
   }
@@ -121,7 +123,7 @@ h3 {
   z-index: 100;
   padding: 0.5rem 1rem;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   border-radius: var(--radius);
 }
 
@@ -170,7 +172,7 @@ h3 {
   min-height: 40px;
   min-width: 40px;
   padding: 0.3rem 0.55rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-border);
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--text);
@@ -188,7 +190,6 @@ h3 {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  order: 3;
 }
 
 .menu-icon,
@@ -250,7 +251,7 @@ h3 {
   color: var(--accent);
 }
 
-@media (min-width: 860px) {
+@media (min-width: 1024px) {
   .menu-toggle {
     display: none;
   }
@@ -515,7 +516,7 @@ main:focus {
   padding: 0.55rem 0.7rem;
   color: var(--text);
   background: var(--bg);
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-border);
   border-radius: var(--radius-sm);
 }
 

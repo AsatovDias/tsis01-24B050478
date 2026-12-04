@@ -23,7 +23,11 @@
     }
 
     toggle.addEventListener("click", function () {
-      setOpen(toggle.getAttribute("aria-expanded") !== "true");
+      var open = toggle.getAttribute("aria-expanded") !== "true";
+      setOpen(open);
+      // F-09: the nav comes before the button in the DOM (so desktop order matches),
+      // so move focus into the opened menu for keyboard users.
+      if (open) nav.querySelector("a").focus();
     });
     nav.addEventListener("click", function (event) {
       if (event.target.closest("a")) setOpen(false);

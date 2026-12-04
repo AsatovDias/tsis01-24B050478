@@ -27,10 +27,11 @@ Re-render diagrams after editing a `.mmd` file: `npx @mermaid-js/mermaid-cli -i 
 - Key names: `section.item` in lower camel case, e.g. `subj.os.name`, `form.err.email`.
 - Required markers must not be renamed: `data-testid="lang-kk|lang-ru|lang-en|menu"`, `data-section="intro|education|subjects|activities|projects|plans|contact|privacy"`.
 - HTML: semantic elements, one `h1`, every `section` has an `h2` linked with `aria-labelledby`; every image has translated alt text.
-- CSS: plain CSS in `style.css`, mobile-first, colours only through the CSS variables in `:root` (light and dark), respect `prefers-reduced-motion`.
+- CSS: plain CSS in `style.css`, mobile-first (one breakpoint, 1024 px), colours only through the CSS variables in `:root` (light and dark), respect `prefers-reduced-motion`.
 - JS: vanilla ES5-compatible style inside an IIFE, `"use strict"`, no globals except `SITE_CONTENT` and `I18N`; wrap `localStorage` in `try/catch`.
 - All URLs `https://`; external links get `target="_blank" rel="noopener noreferrer"` plus the hidden "(opens in a new tab)" text.
 - After changing any file in `assets/css` or `assets/js`, bump `?v=X.Y` on its `<link>`/`<script>` in **both** `index.html` and `404.html` (cache busting, see D-04).
+- The contact address `diasasat@gmail.com` appears in `index.html`, `main.js` (`CONTACT_EMAIL`) and `form.ok` in all three dictionaries; change all five together (review R-11).
 - No inline scripts or styles (the Content-Security-Policy in `.htaccess` allows only `'self'`).
 - Files are UTF-8; commit messages: `type(scope): summary` (`feat`, `fix`, `docs`, `test`, `refactor`, `evidence`).
 

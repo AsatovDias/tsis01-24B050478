@@ -7,7 +7,7 @@ All diagram sources are editable and stored in [`diagrams/`](diagrams/) (`.mmd` 
 | Artefact | Source | Rendered |
 | --- | --- | --- |
 | Sitemap | `diagrams/sitemap.mmd` | `sitemap.svg`, `sitemap.png` |
-| Wireframe, desktop (≥ 860 px) | `diagrams/wireframe-desktop.svg` | `wireframe-desktop.png` |
+| Wireframe, desktop (≥ 1024 px) | `diagrams/wireframe-desktop.svg` | `wireframe-desktop.png` |
 | Wireframe, mobile (375 px) | `diagrams/wireframe-mobile.svg` | `wireframe-mobile.png` |
 
 The site is one main page (`/`) with eight anchored sections plus a `404.html` page. External destinations (GitHub, LinkedIn, `mailto:`) open in a new tab or in the visitor's email app.
@@ -29,7 +29,7 @@ src/
 ├── 404.html              # trilingual "page not found"
 ├── .htaccess             # HTTPS redirect, 404 page, security headers, caching
 └── assets/
-    ├── css/style.css     # all styles, CSS variables, light/dark, one breakpoint (860px)
+    ├── css/style.css     # all styles, CSS variables, light/dark, one breakpoint (1024px)
     ├── js/content.js     # ALL texts: SITE_CONTENT = { en, ru, kk }
     ├── js/i18n.js        # language detection + switching (window.I18N)
     ├── js/main.js        # mobile menu, reveal animation, contact form validation
@@ -40,7 +40,7 @@ Page structure (landmarks): `header` (brand, `nav`, language group, menu button)
 
 ## Navigation
 
-- Sticky header on every page. On desktop the six links (Education … Contact) are always visible; on screens below 860 px they collapse behind a **Menu** button (`data-testid="menu"`, `aria-expanded`, closes on link click or Esc).
+- Sticky header on every page. On desktop the seven links (Education … Contact, Privacy) are always visible; on screens below 1024 px they collapse behind a **Menu** button (`data-testid="menu"`, `aria-expanded`, closes on link click or Esc).
 - The **language buttons stay visible at every width**, outside the collapsible menu, so a visitor never has to look for them.
 - In-page anchors with smooth scrolling (disabled with `prefers-reduced-motion`); `scroll-padding-top` keeps headings below the sticky header.
 - A skip link is the first focusable element. "Back to top" in the footer, "Back to the home page" on the 404 page.

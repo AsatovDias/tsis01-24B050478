@@ -1,9 +1,9 @@
-Automated checks — 2026-12-04T19:19:07.050Z
+Automated checks — 2026-12-04T19:27:53.837Z
 Base URL: http://localhost:8000
-Result: 37/37 passed
+Result: 39/39 passed
 
 PASS  S-01    All three languages have the same keys and every used key is translated
-         79 keys used, 84 defined
+         80 keys used, 85 defined
 PASS  S-05    CSS/JS links carry a ?v= version so updates bypass the 7-day browser cache (D-04)
 PASS  S-04    Privacy statement mentions the hosting provider's technical cookie in kk/ru/en (D-02)
 PASS  S-02    No insecure http:// URLs in site files
@@ -32,7 +32,7 @@ PASS  B-05    Chosen language persists after reload
 PASS  B-06    ?lang=kk opens the site in Kazakh
          html lang=kk
 PASS  B-16    Hosting parameter ?i=1 is removed from the URL (D-03)
-         search=?lang=kk
+         search=?lang=ru
 PASS  B-07    Every in-page navigation link points to an existing section
 PASS  B-08    Clicking a nav link scrolls the section into view (desktop)
 PASS  B-09    Every image has alt text and loads
@@ -58,11 +58,15 @@ PASS  M-en    375 px, EN: no horizontal scrolling
 PASS  M-02    Mobile menu button opens the nav, a link closes it
          before=false open=true closedAfterClick=true
 PASS  M-03    Language buttons are visible on mobile without opening the menu
+PASS  D-02    1024 px desktop: header and page fit without horizontal scroll in kk/ru/en
+         {"kk":1024,"ru":1024,"en":1024}
 PASS  D-01    Desktop 1440 px: navigation visible, menu button hidden
 PASS  E-01    404 page loads and switches language
          {"lang":"ru","h1":"Страница не найдена"}
 PASS  E-02    With localStorage blocked the language switch still works
          html lang=ru
+PASS  A-02    Form-field and button borders reach 3:1 (WCAG 1.4.11, F-02)
+         light control border/bg 3.69; light control border/surface 3.44; dark control border/bg 3.90; dark control border/surface 3.50
 PASS  A-01    Colour contrast of text pairs meets WCAG AA (>= 4.5:1)
-         light text 16.6; light muted 6.6; light muted on surface 6.1; light accent 8.7; light error 6.1; button text 8.7; dark text 15.4; dark muted 8.1; dark accent 8.9; dark button 9.1
+         light text 16.6; light muted 6.6; light muted on surface 6.1; light accent 8.7; light error 6.1; button text 8.7; dark text 15.4; dark muted 8.1; dark accent 8.9; dark button 9.1; dark skip link (F-01) 9.1; dark error on surface 7.3; dark ok on surface 9.3; light tag 7.4; dark tag 7.0
 PASS  C-01    No JavaScript errors in the console during all checks

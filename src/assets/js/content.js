@@ -17,6 +17,7 @@ window.SITE_CONTENT = {
     "nav.projects": "Projects",
     "nav.plans": "Plans",
     "nav.contact": "Contact",
+    "nav.privacy": "Privacy",
     "lang.label": "Choose language",
 
     "intro.hello": "Hi, I'm",
@@ -114,6 +115,7 @@ window.SITE_CONTENT = {
     "nav.projects": "Проекты",
     "nav.plans": "Планы",
     "nav.contact": "Контакты",
+    "nav.privacy": "Конфиденциальность",
     "lang.label": "Выбор языка",
 
     "intro.hello": "Привет, я",
@@ -211,6 +213,7 @@ window.SITE_CONTENT = {
     "nav.projects": "Жобалар",
     "nav.plans": "Жоспарлар",
     "nav.contact": "Байланыс",
+    "nav.privacy": "Құпиялылық",
     "lang.label": "Тілді таңдау",
 
     "intro.hello": "Сәлем, мен —",

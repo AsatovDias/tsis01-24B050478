@@ -111,7 +111,6 @@
     translateAttributes();
     translateMeta();
     syncButtons(current);
-    storage.set(current);
     syncUrl(current);
     document.dispatchEvent(new CustomEvent("langchange", { detail: { lang: current } }));
   }
@@ -119,7 +118,9 @@
   function init() {
     each("[data-lang]", function (button) {
       button.addEventListener("click", function () {
-        apply(button.getAttribute("data-lang"));
+        var lang = button.getAttribute("data-lang");
+        storage.set(lang); // F-10: remember only an explicit choice, not a language from a link
+        apply(lang);
       });
     });
     apply(detect());

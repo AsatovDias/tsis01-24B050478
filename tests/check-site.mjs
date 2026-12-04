@@ -232,6 +232,19 @@ async function newPage(width, height, opts = {}) {
   await ctx.close();
 }
 
+// Smallest desktop width: the inline navigation must fit in every language
+{
+  const { ctx, page } = await newPage(1024, 768);
+  await page.goto(`${BASE}/?lang=en`, { waitUntil: "networkidle" });
+  const widths = {};
+  for (const lang of LANGS) {
+    await page.click(`[data-testid="lang-${lang}"]`);
+    widths[lang] = await page.evaluate(() => document.documentElement.scrollWidth);
+  }
+  record("D-02", "1024 px desktop: header and page fit without horizontal scroll in kk/ru/en", Object.values(widths).every((w) => w <= 1024), JSON.stringify(widths));
+  await ctx.close();
+}
+
 // Desktop: menu toggle hidden, nav visible
 {
   const { ctx, page } = await newPage(1440, 900);
@@ -275,8 +288,15 @@ async function newPage(width, height, opts = {}) {
   const pairs = [
     ["light text", "#1b1f24", "#ffffff"], ["light muted", "#555e69", "#ffffff"], ["light muted on surface", "#555e69", "#f5f7fa"],
     ["light accent", "#1f4e79", "#ffffff"], ["light error", "#b3261e", "#f5f7fa"], ["button text", "#ffffff", "#1f4e79"],
-    ["dark text", "#e8ebef", "#111418"], ["dark muted", "#a5adb7", "#111418"], ["dark accent", "#8cb8e3", "#111418"], ["dark button", "#0d1117", "#8cb8e3"]
+    ["dark text", "#e8ebef", "#111418"], ["dark muted", "#a5adb7", "#111418"], ["dark accent", "#8cb8e3", "#111418"], ["dark button", "#0d1117", "#8cb8e3"],
+    ["dark skip link (F-01)", "#0d1117", "#8cb8e3"], ["dark error on surface", "#ff8a80", "#1a1f25"], ["dark ok on surface", "#7fd49b", "#1a1f25"], ["light tag", "#1f4e79", "#e6eef6"], ["dark tag", "#8cb8e3", "#1d2a38"]
   ];
+  // WCAG 1.4.11: control boundaries need >= 3:1 against the colours around them (F-02)
+  const borders = [["light control border/bg", "#7d8691", "#ffffff"], ["light control border/surface", "#7d8691", "#f5f7fa"],
+    ["dark control border/bg", "#6b7480", "#111418"], ["dark control border/surface", "#6b7480", "#1a1f25"]];
+  const lowBorders = borders.filter(([, a, b]) => ratio(a, b) < 3);
+  record("A-02", "Form-field and button borders reach 3:1 (WCAG 1.4.11, F-02)", lowBorders.length === 0,
+    borders.map(([n, a, b]) => `${n} ${ratio(a, b).toFixed(2)}`).join("; "));
   const low = pairs.map(([n, a, b]) => [n, ratio(a, b)]).filter(([, r]) => r < 4.5);
   record("A-01", "Colour contrast of text pairs meets WCAG AA (>= 4.5:1)", low.length === 0,
     pairs.map(([n, a, b]) => `${n} ${ratio(a, b).toFixed(1)}`).join("; "));

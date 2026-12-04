@@ -7,10 +7,10 @@
   <meta name="description" content="Personal website of Dias Assat: education at KBTU, subjects, projects, activities and future plans.">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/style.css?v=1.2">
-  <script src="assets/js/content.js?v=1.2" defer></script>
-  <script src="assets/js/i18n.js?v=1.2" defer></script>
-  <script src="assets/js/main.js?v=1.2" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=1.3">
+  <script src="assets/js/content.js?v=1.3" defer></script>
+  <script src="assets/js/i18n.js?v=1.3" defer></script>
+  <script src="assets/js/main.js?v=1.3" defer></script>
 </head>
 <body data-title-key="meta.title" data-desc-key="meta.description">
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -18,11 +18,6 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="#top">Dias Assat</a>
-
-      <button class="menu-toggle" type="button" data-testid="menu" aria-expanded="false" aria-controls="site-nav">
-        <span class="menu-icon" aria-hidden="true"></span>
-        <span data-i18n="nav.menu">Menu</span>
-      </button>
 
       <nav id="site-nav" class="site-nav" aria-label="Main navigation" data-i18n-attr="aria-label:nav.label">
         <ul>
@@ -32,14 +27,21 @@
           <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
           <li><a href="#plans" data-i18n="nav.plans">Plans</a></li>
           <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+          <li><a href="#privacy" data-i18n="nav.privacy">Privacy</a></li>
         </ul>
       </nav>
 
       <div class="lang-switch" role="group" aria-label="Choose language" data-i18n-attr="aria-label:lang.label">
-        <button type="button" data-testid="lang-kk" data-lang="kk" lang="kk" aria-pressed="false">KK</button>
-        <button type="button" data-testid="lang-ru" data-lang="ru" lang="ru" aria-pressed="false">RU</button>
-        <button type="button" data-testid="lang-en" data-lang="en" lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-testid="lang-kk" data-lang="kk" lang="kk" aria-label="Қазақша" aria-pressed="false">KK</button>
+        <button type="button" data-testid="lang-ru" data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="false">RU</button>
+        <button type="button" data-testid="lang-en" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
       </div>
+
+      <button class="menu-toggle" type="button" data-testid="menu" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-icon" aria-hidden="true"></span>
+        <span data-i18n="nav.menu">Menu</span>
+      </button>
+
     </div>
   </header>
 
