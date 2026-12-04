@@ -42,7 +42,7 @@ A change is done only when:
 1. `npm run check` passes with no failures (language parity, markers, 375 px, form, 404, contrast, no console errors).
 2. The acceptance criteria AC-01 … AC-12 in `docs/requirements.csv` still hold; new behaviour gets a row in `docs/tests.csv`.
 3. No `http://` assets, secrets, phone number, address, grades or documents are added (tests S-02, S-03).
-4. Kazakh and Russian texts were reviewed by Dias before release.
+4. Kazakh and Russian texts are read by Dias on the deployed site before release.
 
 
 - Public repository: no secrets or private data.

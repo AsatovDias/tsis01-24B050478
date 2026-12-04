@@ -10,15 +10,15 @@ Deployment taught the second lesson. On InfinityFree the site worked, but the re
 
 ## What I verified
 
-I verified the facts on the site myself: education, subjects, achievements and plans are mine and true, and the project descriptions match my GitHub. I checked that nothing private is published. I reviewed the Kazakh and Russian texts. On the deployed site I checked all three languages, the HTTPS redirect, response headers, every asset, the form validation and the 404 page in my own browser, and I compared screenshots pixel by pixel after the refactoring to make sure nothing visible changed. I also checked the AI's claims instead of accepting them: when a screenshot difference appeared after refactoring, it was confirmed as noise only after the same difference showed up between two runs from before the change. For the agentic review, every finding was checked in the code before I accepted, corrected or rejected it.
+I verified the facts on the site myself: education, subjects, achievements and plans are mine and true, and the project descriptions match my GitHub. I checked that nothing private is published. I read the Kazakh version on the deployed site, on desktop and on my phone. On the deployed site I checked all three languages, the HTTPS redirect, response headers, every asset, the form validation and the 404 page in my own browser, and I compared screenshots pixel by pixel after the refactoring to make sure nothing visible changed. I also checked the AI's claims instead of accepting them: when a screenshot difference appeared after refactoring, it was confirmed as noise only after the same difference showed up between two runs from before the change. For the agentic review, every finding was checked in the code before I accepted, corrected or rejected it.
 
 ## Remaining limitations
 
 - Non-English text is inserted by JavaScript; without JavaScript the site is English only, and search engines index English first.
 - The contact form needs a configured email app because it uses `mailto:`.
 - InfinityFree adds a security check, a technical cookie and occasional downtime; non-JavaScript tools cannot read the site.
-- The mobile layout was tested automatically at 375 px locally; on the hosted site it was tested manually on a phone.
-- The Kazakh translation was reviewed by me, but not by a professional translator.
+- The mobile layout was tested automatically at 375 px locally and by hand on one real phone (Android); iOS Safari was not tested.
+- The Kazakh and Russian texts were drafted with AI and read by me, not checked by a professional translator.
 
 ## Next improvement
 

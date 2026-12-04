@@ -22,7 +22,7 @@ Traceability: every acceptance criterion AC-01 … AC-12 is mapped to at least o
 | — | — | Graceful failure (storage blocked) | T-14 | PASS |
 | FR-01 | — | Translation parity | T-17 | PASS |
 
-Tests T-18 … T-27, T-30 … T-33 and T-36 were run on the **deployed** HTTPS site; the manual test with another person is T-37. In total **37 tests** (T-01 … T-37) are recorded in `tests.csv`.
+Tests T-18 … T-27, T-30 … T-33 and T-36 were run on the **deployed** HTTPS site; the manual test with another person is T-37, and the hosted site was checked on my own phone in T-38. In total **38 tests** (T-01 … T-38) are recorded in `tests.csv`.
 
 ## Automated checks
 
@@ -83,7 +83,7 @@ To be done with at least one other person on the deployed site (iteration 2). Pl
 | --- | --- | --- | --- | --- |
 | A friend (not a course participant; name not published) | Own laptop, Windows, Chrome | 1. switched KK → RU → EN; 3. opened a project on GitHub | Everything worked; the friend liked the site and had no remarks | none reported |
 
-Not covered by this manual test (stated honestly): steps 2, 4, 5 and 6 were not done separately by the tester, and the test was on a laptop, not a phone. Mobile behaviour is covered by the automated 375 px checks (M-kk, M-ru, M-en, M-02, M-03) and the form by B-12 … B-15 locally and T-22 on the hosted site.
+Not covered by this manual test (stated honestly): steps 2, 4, 5 and 6 were not done separately by the tester, and the test was on a laptop, not a phone. Mobile behaviour is covered by the automated 375 px checks (M-kk, M-ru, M-en, M-02, M-03) and, on the hosted site, by my own check on a real phone (vivo V21e, Android, Chrome; T-38, [`evidence/deployed-mobile-kk-vivo.jpg`](evidence/deployed-mobile-kk-vivo.jpg)). The form is covered by B-12 … B-15 locally and T-22 on the hosted site.
 
 ## Defects and corrections
 

@@ -28,7 +28,7 @@
 
 - **Teacher review:** not held.
 - **Self-review:** 5 Dec 2026, ≈ 00:20–00:35, after the deployed tests (T-18 … T-33), refactoring, the agentic review and the manual test.
-- **Reviewed:** traceability table (every AC → test), 37 executed tests, defects D-01 … D-05, agentic review R-01 … R-11, manual test by a friend (T-37).
+- **Reviewed:** traceability table (every AC → test), 38 executed tests, defects D-01 … D-05, agentic review R-01 … R-11, manual test by a friend (T-37).
 - **What changed:** 5 review suggestions accepted, 3 corrected, 3 rejected; D-05 found while applying them; contrast tests extended (A-01, A-02); privacy statement corrected (D-02).
 
 ## 05 Launch

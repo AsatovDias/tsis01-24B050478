@@ -47,7 +47,7 @@ In scope:
 
 | ID | Risk | Likelihood | Impact | Mitigation |
 | --- | --- | --- | --- | --- |
-| RK-01 | Machine-quality Kazakh translation | Medium | High | Dias reviews every Kazakh string himself (native speaker); untranslated text is caught by test S-01 / B-L-kk |
+| RK-01 | Machine-quality Kazakh translation | Medium | High | Dias reads the Kazakh version himself on the deployed site; untranslated text is caught by test S-01 / B-L-kk |
 | RK-02 | Oversharing personal data | Low | High | Classification in `02_content_privacy.md`; no phone, address, grades or documents |
 | RK-03 | InfinityFree downtime or its browser check blocks automated tools | Medium | Medium | Static files only, local test run as backup evidence, limitation documented |
 | RK-04 | AI generates inaccurate claims (e.g. invented projects or awards) | Medium | High | All claims taken only from Dias's own list; project descriptions checked against GitHub |

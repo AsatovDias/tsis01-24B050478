@@ -38,7 +38,7 @@ Hosted site: [`evidence/deployed-ru-desktop.png`](evidence/deployed-ru-desktop.p
 
 ## Checks on hosted site
 
-Done on 4 Dec 2026 in a real browser on the public HTTPS URL: all three languages, navigation anchors, all assets (HTTPS, 200), headers, HTTP→HTTPS redirect, form validation, 404 page. Results and the two defects found (D-02 cookie statement, D-03 `?i=1` in URL) are in [`04_testing.md`](04_testing.md#checks-on-the-deployed-site) and `tests.csv` T-18 … T-27. Later uploads and re-checks: v2 (D-02/D-03), v3 and v3.1 (D-04 caching), v3.2 (refactoring), **v3.3 = final release** (agentic-review fixes). Final hosted check T-36 on 5 Dec 2026: all markers, all three languages, privacy link, assets `?v=1.3`, HSTS and `no-cache` HTML — PASS. Manual test by another person: T-37 (laptop).
+Done on 4 Dec 2026 in a real browser on the public HTTPS URL: all three languages, navigation anchors, all assets (HTTPS, 200), headers, HTTP→HTTPS redirect, form validation, 404 page. Results and the two defects found (D-02 cookie statement, D-03 `?i=1` in URL) are in [`04_testing.md`](04_testing.md#checks-on-the-deployed-site) and `tests.csv` T-18 … T-27. Later uploads and re-checks: v2 (D-02/D-03), v3 and v3.1 (D-04 caching), v3.2 (refactoring), **v3.3 = final release** (agentic-review fixes). Final hosted check T-36 on 5 Dec 2026: all markers, all three languages, privacy link, assets `?v=1.3`, HSTS and `no-cache` HTML — PASS. Manual test by another person: T-37 (laptop). Mobile check of the final hosted site on my own phone (vivo V21e, Android): T-38, [`evidence/deployed-mobile-kk-vivo.jpg`](evidence/deployed-mobile-kk-vivo.jpg).
 
 ## Hosting limitations
 
