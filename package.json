@@ -1,0 +1,14 @@
+{
+  "name": "tsis01-24b050478",
+  "private": true,
+  "description": "Checks for the static personal website in src/ (the site itself has no build step or runtime dependencies).",
+  "type": "module",
+  "scripts": {
+    "serve": "python3 -m http.server 8000 --directory src",
+    "check": "node tests/check-site.mjs http://localhost:8000 docs/evidence",
+    "check:deployed": "node tests/check-site.mjs https://24b050478.freedev.app docs/evidence"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}
