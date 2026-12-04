@@ -9,14 +9,14 @@ Traceability: every acceptance criterion AC-01 … AC-12 is mapped to at least o
 | FR-01 | US-01 | AC-01 Kazakh | T-01, T-15/T-16, T-18 | PASS (after D-01 fix) |
 | FR-01 | US-01 | AC-02 Russian | T-02 | PASS |
 | FR-01 | US-01 | AC-03 English | T-03 | PASS |
-| FR-10 | US-01 | AC-04 Remembered language | T-04, T-19, T-27, T-28 | PASS; URL defect D-03 fixed; deployed retest T-30 |
+| FR-10 | US-01 | AC-04 Remembered language | T-04, T-19, T-27, T-28 | PASS; D-03 fixed and verified on hosting (T-32) |
 | FR-03, NFR-02 | US-02 | AC-05 Education via navigation | T-05, T-20 | PASS |
 | FR-06 | US-03 | AC-06 Project links | T-06, T-21 | PASS |
 | FR-08, NFR-05 | US-04 | AC-07 Form validation | T-07, T-22 | PASS |
 | FR-08 | US-04 | AC-08 Valid form | T-08 | PASS |
 | NFR-01 | US-05 | AC-09 375 px, menu | T-09 | PASS |
 | NFR-03 | US-06 | AC-10 Keyboard, alt, contrast | T-10 | PASS |
-| FR-09, NFR-04 | US-07 | AC-11 Privacy statement | T-11, T-26, T-29 | D-02 found on hosted site, fixed; deployed retest T-30 |
+| FR-09, NFR-04 | US-07 | AC-11 Privacy statement | T-11, T-26, T-29 | D-02 found on hosted site, fixed, verified on hosting (T-32) |
 | FR-11 | US-08 | AC-12 404 page | T-12, T-23 | PASS |
 | NFR-05 | — | Security scan, HTTPS redirect, headers | T-13, T-24, T-25 | PASS |
 | — | — | Graceful failure (storage blocked) | T-14 | PASS |
@@ -82,8 +82,9 @@ Results (tester, device, what happened, defects) will be recorded here.
 | ID | Found by | Description | Fix | Verified by |
 | --- | --- | --- | --- | --- |
 | D-01 | Visual review of the automated screenshots of the first output | On desktop the portrait was squashed into an oval. The `<picture>` element (the real flex item) shrank next to the long role line: 43 px (kk), 50 px (ru), 64 px (en) wide instead of 160 px. The script did not catch it because it had no shape check. | `flex: 0 0 160px` on `.intro picture` (commit `671bb25`) | New regression test B-P-* fails on the old code and passes on the fix (T-15 → T-16) |
-| D-02 | Deployed-site check T-26 | The privacy section says the site uses **no cookies**, but on the hosted site a `__test` cookie exists. It is set by InfinityFree's anti-bot check, not by our code, yet the statement is inaccurate for visitors (a false claim). | `privacy.p1` rewritten in kk/ru/en: "My code sets no cookies … InfinityFree adds one technical cookie for its anti-bot check"; NFR-04 reworded the same way | Static regression check S-04 (T-29); deployed retest T-30 |
-| D-03 | Deployed-site check T-27 | After InfinityFree's check the first URL is `/?i=1`; `i18n.js` keeps all existing parameters, so the shareable URL becomes `/?i=1&lang=ru`. | `i18n.js` deletes the `i` parameter before writing `?lang=` | Regression test B-16 fails on the old code (`?i=1&lang=kk`, [`evidence/regression-D03-before-fix.txt`](evidence/regression-D03-before-fix.txt)) and passes on the fix (T-28); deployed retest T-30 |
+| D-02 | Deployed-site check T-26 | The privacy section says the site uses **no cookies**, but on the hosted site a `__test` cookie exists. It is set by InfinityFree's anti-bot check, not by our code, yet the statement is inaccurate for visitors (a false claim). | `privacy.p1` rewritten in kk/ru/en: "My code sets no cookies … InfinityFree adds one technical cookie for its anti-bot check"; NFR-04 reworded the same way | Static regression check S-04 (T-29); deployed retest first failed because of caching (T-30 → D-04), then passed (T-32) |
+| D-03 | Deployed-site check T-27 | After InfinityFree's check the first URL is `/?i=1`; `i18n.js` keeps all existing parameters, so the shareable URL becomes `/?i=1&lang=ru`. | `i18n.js` deletes the `i` parameter before writing `?lang=` | Regression test B-16 fails on the old code (`?i=1&lang=kk`, [`evidence/regression-D03-before-fix.txt`](evidence/regression-D03-before-fix.txt)) and passes on the fix (T-28); deployed: PASS after D-04 (T-32) |
+| D-04 | Deployed retest T-30, T-31 | Updates did not reach returning visitors. (1) `.htaccess` told browsers to cache CSS/JS for 7 days, so Chrome kept the old `content.js`/`i18n.js` after the D-02/D-03 fix was uploaded. (2) InfinityFree itself sends `Cache-Control: max-age=2592000` (30 days) for HTML, so even the new `index.html` with versioned links was not fetched. A defect introduced by my own caching rule and made worse by the host. | (1) CSS/JS links carry `?v=1.1`; AGENTS.md rule to bump it; static check S-05. (2) `.htaccess`: `Cache-Control: no-cache` and no `Expires` for `*.html` | After reload with revalidated HTML: all assets `@v1.1`, D-02/D-03 fixed on hosted site (T-32). Header for HTML re-checked after uploading the new `.htaccess` (T-33) |
 
 ## HTTPS, input validation, secrets, authentication, failure handling, backup
 
