@@ -6,23 +6,23 @@ Traceability: every acceptance criterion AC-01 … AC-12 is mapped to at least o
 
 | Requirement | Story | Acceptance criterion | Test(s) | Result |
 | --- | --- | --- | --- | --- |
-| FR-01 | US-01 | AC-01 Kazakh | T-01, T-15/T-16 | PASS (after D-01 fix) |
+| FR-01 | US-01 | AC-01 Kazakh | T-01, T-15/T-16, T-18 | PASS (after D-01 fix) |
 | FR-01 | US-01 | AC-02 Russian | T-02 | PASS |
 | FR-01 | US-01 | AC-03 English | T-03 | PASS |
-| FR-10 | US-01 | AC-04 Remembered language | T-04 | PASS |
-| FR-03, NFR-02 | US-02 | AC-05 Education via navigation | T-05 | PASS |
-| FR-06 | US-03 | AC-06 Project links | T-06 | PASS |
-| FR-08, NFR-05 | US-04 | AC-07 Form validation | T-07 | PASS |
+| FR-10 | US-01 | AC-04 Remembered language | T-04, T-19, T-27 | PASS; URL defect D-03 open |
+| FR-03, NFR-02 | US-02 | AC-05 Education via navigation | T-05, T-20 | PASS |
+| FR-06 | US-03 | AC-06 Project links | T-06, T-21 | PASS |
+| FR-08, NFR-05 | US-04 | AC-07 Form validation | T-07, T-22 | PASS |
 | FR-08 | US-04 | AC-08 Valid form | T-08 | PASS |
 | NFR-01 | US-05 | AC-09 375 px, menu | T-09 | PASS |
 | NFR-03 | US-06 | AC-10 Keyboard, alt, contrast | T-10 | PASS |
-| FR-09, NFR-04 | US-07 | AC-11 Privacy statement | T-11 | PASS |
-| FR-11 | US-08 | AC-12 404 page | T-12 | PASS |
-| NFR-05 | — | Security scan | T-13 | PASS |
+| FR-09, NFR-04 | US-07 | AC-11 Privacy statement | T-11, T-26 | PASS locally; **FAIL on hosted site (D-02)** |
+| FR-11 | US-08 | AC-12 404 page | T-12, T-23 | PASS |
+| NFR-05 | — | Security scan, HTTPS redirect, headers | T-13, T-24, T-25 | PASS |
 | — | — | Graceful failure (storage blocked) | T-14 | PASS |
 | FR-01 | — | Translation parity | T-17 | PASS |
 
-Tests on the **deployed** HTTPS site and **manual** tests are recorded below as they are performed (iteration 2).
+Tests T-18 … T-27 were run on the **deployed** HTTPS site; manual tests with another person are recorded below as they are performed.
 
 ## Automated checks
 
@@ -37,6 +37,30 @@ Script: [`tests/check-site.mjs`](../tests/check-site.mjs) (Playwright, real Chro
 Groups of checks: `S-*` static source checks (translation parity, no `http://`, no secrets) · `B-*` desktop browser checks · `B-L-*` language switching · `B-P-*` portrait shape · `M-*` mobile 375 px · `D-01` desktop navigation · `E-*` error handling (404, blocked storage) · `A-01` colour contrast · `C-01` no console errors.
 
 Screenshots made by the script: `evidence/desktop-{kk,ru,en}.png`, `evidence/mobile-{kk,ru,en}.png`, `evidence/mobile-menu-open.png`, `evidence/404-ru.png`.
+
+## Checks on the deployed site
+
+Run on 4 Dec 2026, ≈ 23:36–23:44 (UTC+5), on `https://24b050478.freedev.app` in Dias's own Chrome (Windows), driven by the AI agent through the Claude in Chrome extension (see `ai/exchange-03.md`). The checks ran as JavaScript in the real page, so they also covered InfinityFree's own security check and proxy.
+
+| Check | Result |
+| --- | --- |
+| Page served over HTTPS, `UTF-8`, viewport meta, meaningful `<title>` | PASS |
+| `http://` → `https://` redirect | PASS |
+| 8/8 `data-section`, 4/4 `data-testid` markers | PASS |
+| KK / RU / EN: 0 untranslated nodes, `<html lang>`, title and photo `alt` change, portrait stays 160×160 | PASS (T-18) |
+| Language remembered when opening `/` again | PASS (T-19) |
+| Resources: `style.css`, `content.js`, `i18n.js`, `main.js`, `dias-assat.webp` — all HTTPS, all 200, nothing insecure | PASS (T-25) |
+| Headers: CSP, X-Content-Type-Options, Referrer-Policy, X-Frame-Options, Permissions-Policy present (`.htaccess` works on InfinityFree); **no HSTS** | PASS, HSTS noted for review |
+| 5 external links: https, new tab, `noopener` | PASS (T-21) |
+| Form: empty → 3 errors; errors re-translated to KK; invalid email rejected | PASS (T-22) |
+| Unknown URL → HTTP 404 + our trilingual 404 page in the remembered language | PASS (T-23) |
+| Privacy text vs reality: a `__test` cookie exists | **FAIL → D-02** |
+| Address bar after first visit `/?i=1&lang=ru` | **FAIL → D-03** |
+
+Not done in this run, and why:
+
+- **Valid form submission** on the hosted site was not triggered by the agent, because it would open the email app on Dias's computer. It is covered locally by B-15 and is part of the manual test below.
+- **Mobile 375 px on the hosted site:** the agent tried to resize the browser window to 375×812, but the window stayed 1521 px wide (it was maximised), so the result was not valid and is not counted. Mobile is checked locally by M-* (375 px, all languages) and will be checked on a real phone in the manual test.
 
 ## Manual user testing
 
@@ -56,6 +80,8 @@ Results (tester, device, what happened, defects) will be recorded here.
 | ID | Found by | Description | Fix | Verified by |
 | --- | --- | --- | --- | --- |
 | D-01 | Visual review of the automated screenshots of the first output | On desktop the portrait was squashed into an oval. The `<picture>` element (the real flex item) shrank next to the long role line: 43 px (kk), 50 px (ru), 64 px (en) wide instead of 160 px. The script did not catch it because it had no shape check. | `flex: 0 0 160px` on `.intro picture` (commit `671bb25`) | New regression test B-P-* fails on the old code and passes on the fix (T-15 → T-16) |
+| D-02 | Deployed-site check T-26 | The privacy section says the site uses **no cookies**, but on the hosted site a `__test` cookie exists. It is set by InfinityFree's anti-bot check, not by our code, yet the statement is inaccurate for visitors (a false claim). | open — to be fixed in iteration 2 | — |
+| D-03 | Deployed-site check T-27 | After InfinityFree's check the first URL is `/?i=1`; `i18n.js` keeps all existing parameters, so the shareable URL becomes `/?i=1&lang=ru`. | open — to be fixed in iteration 2 | — |
 
 ## HTTPS, input validation, secrets, authentication, failure handling, backup
 

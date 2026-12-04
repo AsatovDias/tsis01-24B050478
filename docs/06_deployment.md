@@ -34,11 +34,11 @@ https://24b050478.freedev.app (live since 4 December 2026, ≈ 23:26 UTC+5).
 ## Screenshots
 
 Local screenshots (pre-launch): `evidence/desktop-*.png`, `evidence/mobile-*.png`.
-Hosted site: [`evidence/deployed-ru-desktop.png`](evidence/deployed-ru-desktop.png) (first load, Russian, desktop). More hosted-site screenshots are added with the prefix `deployed-`.
+Hosted site: [`evidence/deployed-ru-desktop.png`](evidence/deployed-ru-desktop.png) (first load, Russian, desktop), [`evidence/deployed-kk-desktop.jpg`](evidence/deployed-kk-desktop.jpg) (Kazakh), [`evidence/deployed-404-kk.jpg`](evidence/deployed-404-kk.jpg) (404 page). More hosted-site screenshots are added with the prefix `deployed-`.
 
 ## Checks on hosted site
 
-To be recorded after deployment: every language, every navigation path, all assets, the form and the mobile layout on the public HTTPS URL, plus `npm run check:deployed`.
+Done on 4 Dec 2026 in a real browser on the public HTTPS URL: all three languages, navigation anchors, all assets (HTTPS, 200), headers, HTTP→HTTPS redirect, form validation, 404 page. Results and the two defects found (D-02 cookie statement, D-03 `?i=1` in URL) are in [`04_testing.md`](04_testing.md#checks-on-the-deployed-site) and `tests.csv` T-18 … T-27. Mobile check on a real phone: pending (manual test).
 
 ## Hosting limitations
 
