@@ -320,10 +320,15 @@ main:focus {
     gap: 2rem;
   }
 
+  /* D-01: the <picture> wrapper is the flex item; without this a long
+     role line (kk/ru) shrank it and squashed the portrait into an oval. */
+  .intro picture {
+    flex: 0 0 160px;
+  }
+
   .portrait {
     width: 160px;
     height: 160px;
-    flex-shrink: 0;
   }
 }
 

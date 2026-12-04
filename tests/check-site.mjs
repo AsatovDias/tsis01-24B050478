@@ -117,6 +117,10 @@ async function newPage(width, height, opts = {}) {
     const ok = state.lang === lang && state.wrong.length === 0 && state.title === content[lang]["meta.title"] && state.alt === content[lang]["intro.photoAlt"];
     record(`B-L-${lang}`, `Switch to ${lang.toUpperCase()}: <html lang>, all texts, title and alt change`, ok,
       `html lang=${state.lang}; untranslated=${state.wrong.length}`);
+    // Regression test for defect D-01 (portrait squashed by long kk/ru text)
+    const box = await page.locator(".portrait").boundingBox();
+    record(`B-P-${lang}`, `Portrait keeps a 1:1 round shape in ${lang.toUpperCase()} (desktop)`,
+      Math.abs(box.width - box.height) < 1, `${Math.round(box.width)}×${Math.round(box.height)}`);
     await page.screenshot({ path: path.join(OUT, `desktop-${lang}.png`), fullPage: true });
   }
 

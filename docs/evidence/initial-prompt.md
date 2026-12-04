@@ -53,4 +53,4 @@ In the same turn the agent first wrote `docs/01_requirements.md`, `docs/requirem
 
 - Code: [`first-output/`](first-output/) — an exact copy of `src/` from commit `9ae82f0` ("feat: first vibe-coded version …"). The JPEG fallback of the photo is left out of the copy to avoid duplicating the image.
 - Automated checks on the first output: [`automated-checks-first-output.txt`](automated-checks-first-output.txt) — 31/31 passed.
-- Visual review of the screenshots found a defect the script missed: on desktop in Kazakh the portrait was squashed into an oval ([`defect-D01-portrait-squashed.png`](defect-D01-portrait-squashed.png)). Fixed in the next commit; see `docs/04_testing.md`.
+- Visual review of the screenshots found a defect the script missed: on desktop the portrait was squashed into an oval (most visible in Kazakh; the regression test later showed it in all three languages: 43, 50 and 64 px wide instead of 160) ([`defect-D01-portrait-squashed.png`](defect-D01-portrait-squashed.png)). Fixed in the next commit; see `docs/04_testing.md`.
